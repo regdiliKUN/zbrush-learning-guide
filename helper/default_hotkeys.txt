@@ -1,0 +1,89 @@
+9	Preferences:Interface:Float Menu
+32	Space menu
+43	Document:In
+43	Light:Background:LightCaps
+44	Preferences:LightBox:LightBox
+45	Document:Out
+47	File:Open XMD ToolBox
+48	Document:Actual
+49	Stroke:ReplayLast
+50	Stroke:Inventory:ReplayAll
+51	Stroke:Inventory:Record
+52	Brush:Clip Brush Modifiers:Unclip
+53	Stroke:Snapshot
+54	Stroke:Smooth
+55	Stroke:Frame Mesh
+56	Stroke:Interpolate
+57	QuickSave
+92	Stroke:SculptrisPro
+97	ZSphere Adaptive Preview (A)
+98	Brush popup (B)
+99	Color:Modifiers:Color Selector
+100	Preferences:Spotlight:Higher Subdiv
+101	Transform:Scale
+102	Transform:Fit
+103	Alpha:From Brush
+104	Zscript:Hide Zscript
+105	Draw:Rgb Intensity
+108	Stroke:LazyMouse
+109	Brush:Modifiers:MeshInsert Preview
+110	SubTool list (N)
+111	Draw:Focal Shift
+112	Draw:Auto Adjust Distance
+112	Draw:Perspective
+113	Transform:Draw Pointer
+114	Transform:Rotate
+115	Draw:Draw Size
+116	Transform: Edit
+117	Draw:  Z Intensity
+118	Color:SwitchColor
+119	Transform:Move
+120	Transform:Activate Symmetry (X)
+121	Transform:Gizmo 3D
+122	Transform:EditSpotlight
+252	Movie:TimeLine:Go Previous
+254	Movie:TimeLine:Go Next
+305	Stroke:ReplayLastRel
+306	Stroke:Inventory:ReplayAllRel
+354	Layer:Bake
+356	Preferences:Spotlight:Lower Subdiv
+358	Transform: Pf
+365	Preferences:Magnify Glass:MagnifyGlass
+368	Draw:Floor
+370	Render:BPR RenderPass:Render Best Preview
+371	Transform:Snapshot
+376	Transform:Xpose
+378	Texture:Turn On Spotlight
+560	Document:AA Half
+609	Tool:Masking:MaskAll (Ctrl+A)
+612	Tool:Geometry:Divide (Ctrl+D)
+615	Tool:GoZ
+616	Stencil:Show
+617	Tool:Masking:Inverse (Ctrl+I)
+621	Marker:Unmark
+622	Color:Clear
+623	File:Open
+626	Render:Cursor
+627	File:Save As
+629	Zscript:Reload
+631	Tool:Polygroups:GroupVisible (Ctrl+W)
+634	Edit:SpotLight:Undo
+634	Edit:Undo
+801	Movie:Snapshot
+870	Texture:CropAndFill
+871	Texture:Grab Shaded Doc
+871	Tool:All
+873	Preferences:Config:Store Config
+876	Zscript:Load
+882	Render:Render
+889	Texture:From Mesh
+890	Edit:Redo
+890	Edit:SpotLight:Redo
+1128	Stencil:Stencil On
+1639	Tool:R
+1897	Preferences:Config:Save Ui
+8308	Brush:Move Topological
+8308	Brush:Standard
+8310	Brush:Move
+100	Tool:Geometry:Higher Res (D)
+356	Tool:Geometry:Lower Res (Shift+D)

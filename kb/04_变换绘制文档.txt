@@ -1,0 +1,448 @@
+// ZBrush 学习指南 知识库：变换（Transform）、绘制（Draw）、编辑（Edit）、文档（Document）、文件（File）
+
+== Transform:*
+# 变换（Transform）
+控制模型的编辑模式、移动/缩放/旋转方式（Gizmo / Transpose）、对称、显示网格线、透明、孤立显示等。画布右侧那一列按钮大多来自这里。
+
+== Transform:Edit; Transform:Edit Object
+# 编辑（Edit）
+进入 3D 编辑模式。在画布上拖出模型后必须打开它才能雕刻和旋转；没打开时再拖动只会在画布上“盖章”生成 2.5D 图像。
+! 新手最常见的问题：模型拖出来后变成一张图片、无法旋转 —— 先 Ctrl+N 清空画布，再拖出模型并按 T。
+> T
+
+== Transform:Draw Pointer
+# 绘制指针（Draw Pointer）
+在画布上拖动时“放置”模型而不是雕刻。2.5D 绘画用，3D 雕刻时一般用 Edit 模式（T）。
+> Q
+
+== Transform:Move; Transform:Move Edit
+# 移动（Move）
+切换到移动模式：在 2022+ 默认显示 Gizmo 3D 操纵器，拖动箭头或中心移动模型；关闭 Gizmo（Y）时用 Transpose 动作线。
+- 配合遮罩只移动局部，Ctrl 拖动 Gizmo 可以复制出新的部分。
+- 按 Alt 点 Gizmo 轴心可以只移动 Gizmo 本身（重新摆放旋转中心）。
+> W
+
+== Transform:Scale; Transform:Scale Edit
+# 缩放（Scale）
+切换到缩放模式，用 Gizmo 的方块手柄或中间的黄色方块整体缩放。
+> E
+
+== Transform:Rotate; Transform:Rotate Edit
+# 旋转（Rotate）
+切换到旋转模式，用 Gizmo 的圆环旋转模型（不是旋转视角）。
+> R
+
+== Transform:Gizmo 3D
+# Gizmo 3D
+在 Gizmo（三维操纵器）和 Transpose（动作线）之间切换。Gizmo 更像其他三维软件，Transpose 适合拉伸局部、遮罩后拉动。
+- Gizmo 上方的小图标：锁定（Alt 拖动只改轴心）、重置方向、对齐到网格、开关变形器等。
+> Y
+
+== Transform:Snapshot
+# 快照（Snapshot）
+在 2.5D 画布上留下当前模型的一个“图像快照”，然后可以继续移动模型。
+! 3D 雕刻时很少用到；不小心按了会在画布上留下图像，按 Ctrl+N 清除画布。
+> Shift+S
+
+== Transform:S
+# 雕刻跟随（S）
+（Spotlight 相关）在画布上绘制时贴合模型表面。
+
+== Transform:A.I
+# A.I（自动识别）
+配合 Transpose 等功能的自动轴心识别。
+
+== Transform:SetPvt
+# 设置轴心（SetPvt）
+把旋转/缩放的中心设为当前子工具（或未遮罩部分）的中心。
+- 旋转视角时总是绕着奇怪的点转，可以点它。
+
+== Transform:ClrPvt
+# 清除轴心（ClrPvt）
+把轴心恢复到默认位置。
+
+== Transform:PointSelect
+# 点选（PointSelect）
+（旧版）手动选择网格的点进行编辑。
+
+== Transform:LSym
+# 本地对称（LSym）
+以模型自身的中心（而不是世界中心）作为对称中心。模型被移到一边后对称不起作用时打开。
+
+== Transform:Xpose
+# 拆开显示（Xpose）
+把所有子工具像爆炸图一样分开排列显示，再点一次复原，方便看清每个部件。
+> Shift+X
+
+== Transform:Solo
+# 孤立显示（Solo）
+只显示当前子工具，其他全部隐藏。再点一次恢复。
+- 开启后的动态 Solo 会在旋转视图时自动切换。
+
+== Transform:EditSpotlight
+# 编辑聚光灯（EditSpotlight）
+开关 Spotlight 编辑模式（贴图投影绘制工具）。
+> Z
+
+== Transform:VCenter
+# 居中（VCenter）
+把模型移到画布中央显示。
+
+== Transform:Split Screen
+# 分屏（Split Screen）
+把画布分成左右两半，显示同一模型的两个视角（例如正面和侧面同时看）。
+
+== Transform:Dots
+# 网点（Dots）
+显示笔刷的点位预览。
+
+== Transform:Pf; Transform:Polyframe
+# 显示网格线（PolyF）
+显示多边形线框和多边形组颜色。检查拓扑、看分组、选组时离不开它。
+> Shift+F
+
+== Transform:Activate; Transform:Transp; Transform:Ghost Tranparency; Transform:Ghost
+# 透明（Transp）/ 幽灵
+让非当前子工具半透明显示，方便看清被挡住的当前子工具。Ghost 模式下其他子工具呈幽灵状。
+
+== Transform:Pd; Transform:Da; Transform:Draft Angle; Transform:SetDir; Transform:InvDir
+# 拔模分析（Draft Analysis）
+用颜色显示模型相对某方向的拔模角（脱模分析），做模具、铸造件时用。SetDir 把方向设为当前视角。
+
+== Transform:Activate Symmetry
+# 开启对称（Activate Symmetry）
+开启对称雕刻：在一侧雕刻，另一侧同时生效。
+- 下面的 >X< >Y< >Z< 选择对称轴；>M< 是否镜像；(R) 径向对称。
+- 对称以世界中心为准；模型不在中心时开启 LSym 或用 Use Posable Symmetry。
+> X
+
+== Transform:>X<; Transform:>Y<; Transform:>Z<
+# 对称轴（X / Y / Z）
+选择沿哪个轴对称。人物左右对称一般是 X。
+
+== Transform:>M<
+# 镜像（>M<）
+对称时是否镜像（关闭后另一侧会以同方向复制，而不是镜像）。
+
+== Transform:(R); Transform:RadialCount
+# 径向对称（(R) / RadialCount）
+绕轴做多份对称（像花瓣、齿轮）。RadialCount 设份数。
+
+== Transform:Use Posable Symmetry; Transform:Delete Posable Symmetry
+# 可摆姿态对称（Posable Symmetry）
+根据拓扑计算对称关系，即使模型摆了姿势、不对称，也能对称雕刻。要求拓扑本身是对称的。
+- Delete Posable Symmetry 删除已计算的对称数据。
+
+== Transform:3D Copy
+# 3D 复制（3D Copy）
+（2.5D）在画布上复制 3D 模型。
+
+== Transform:Rot X; Transform:Rot Y; Transform:Rot Z; Transform:Rot XYZ
+# 旋转约束（Rot X/Y/Z/XYZ）
+旋转视图时只允许绕某一轴，或自由旋转（XYZ）。
+- 想平滑地转视角就保持 XYZ；按住 Shift 旋转会吸附到正交视图。
+
+== Transform:Fit
+# 适配（Fit）
+把模型缩放到填满画布显示。
+> F
+
+== Transform:Quick 3D Edit
+# 快速 3D 编辑
+2.5D 绘画时临时编辑 3D 模型的开关。
+
+== Transform:Local Transform; Transform:Local
+# 本地变换（Local）
+旋转视图时以最后雕刻的位置为中心旋转，雕刻局部细节时视角更顺手。
+
+== Transform:Info:*
+# 信息（Info）
+显示当前模型或选中点的位置坐标（X/Y/Z 分量）。
+
+== Transform:Modifiers:*
+# 修饰（Modifiers）
+设置 Transpose 操作受哪些轴约束。
+
+== Transform:Axis Rotation:*
+# 轴向旋转（Axis Rotation）
+按固定角度增量（Increment）旋转视图，<< R / R >> 向左右转。适合精确对比两侧。
+
+== Transform:Subtool Analysis:*
+# 子工具分析（Subtool Analysis）
+分析选中子工具的网格信息（插件功能）。
+
+== Draw:*
+# 绘制（Draw）
+控制笔刷尺寸、强度、雕刻/上色模式（Zadd、Zsub、Rgb、M），以及透视相机、地面网格、参考图（Floor、Grid）等。顶部工具栏的笔刷大小、强度都来自这里。
+
+== Draw:Draw Size
+# 绘制大小（Draw Size）
+笔刷大小（屏幕像素）。注意它跟屏幕大小有关：把模型拉近时同样的笔刷覆盖的模型区域更小。
+- 开启 Dynamic（动态）后，笔刷大小随缩放视图而变化，相对模型保持不变。
+> S；也可以按空格弹出菜单调整
+
+== Draw:Focal Shift
+# 焦点衰减（Focal Shift）
+笔刷的“软硬”：负值中心实、边缘硬；正值边缘衰减更多，笔触更柔和。笔刷圆圈中的内圈表示衰减开始的位置。
+> O
+
+== Draw:Z Intensity
+# Z 强度（Z Intensity）
+雕刻的强度（每一笔推拉多少）。用数位板时还受笔压影响。初学者建议从 10~25 开始，层层叠加。
+> U
+
+== Draw:Rgb Intensity
+# RGB 强度（Rgb Intensity）
+上色（多边形绘制）的强度。
+> I
+
+== Draw:Zadd
+# Zadd（加）
+雕刻时向外凸起（默认）。按住 Alt 临时变成 Zsub（向内凹）。
+
+== Draw:Zsub
+# Zsub（减）
+雕刻时向内凹陷。按住 Alt 临时变成 Zadd。
+
+== Draw:Zcut
+# Zcut
+2.5D 绘画用的切割模式，3D 雕刻一般不用。
+
+== Draw:Rgb
+# Rgb
+笔刷绘制颜色（多边形绘制）。想只上色不雕刻：打开 Rgb，关闭 Zadd/Zsub。
+
+== Draw:Mrgb
+# Mrgb
+笔刷同时绘制颜色和材质。
+
+== Draw:M
+# M（材质）
+笔刷只绘制材质。
+
+== Draw:A
+# A（Alpha 通道）
+2.5D 绘画的 Alpha 通道开关。
+
+== Draw:Perspective
+# 透视（Perspective）
+开启透视显示（近大远小）。雕刻比例时建议关闭（正交）检查，避免透视造成比例误判。
+> P
+
+== Draw:Angle Of View; Draw:Focal length(mm); Draw:Field of view(deg); Draw:Crop factor; Draw:18; Draw:24; Draw:28; Draw:35; Draw:50; Draw:85
+# 视角 / 焦距
+透视相机的视野角或等效焦距。数字按钮是常用的镜头焦距（18~85mm）；人像常用 50~85mm，畸变小。
+
+== Draw:Align To Object; Draw:Auto Adjust Distance; Draw:Prevent Clipping; Draw:Local AC
+# 相机选项
+透视相机的辅助选项：对齐到物体、自动调整距离、防止模型被近裁切面切掉等。
+
+== Draw:Camera; Draw:Lock Camera; Draw:Undo; Draw:Redo; Draw:Horizontal; Draw:Vertical
+# 相机（Camera）
+（2021+）ZBrush 通用相机：可以撤销/重做视角变化、锁定相机、设置水平/垂直视野。
+
+== Draw:Cameras:*
+# 相机列表（Cameras）
+保存多个相机视角并切换（Store Cam 存、<< >> 切换），也可以为每个相机设背景参考图。
+
+== Draw:Floor
+# 地面网格（Floor）
+显示地面参考网格。旁边的 X/Y/Z 选择显示哪个平面。
+> Shift+P
+
+== Draw:Grid Color; Draw:Grid Size; Draw:Tiles; Draw:Elv; Draw:Frame Opacity; Draw:Axis; Draw:Grid In BPR
+# 网格设置
+地面网格的颜色、大小、格数、高度、透明度，是否显示坐标轴，以及 BPR 渲染时是否出现网格。
+
+== Draw:Fill Mode; Draw:Fill Color; Draw:E Enhance Factor; Draw:E Enhance Opacity; Draw:Front Dots; Draw:Back Dots; Draw:Front
+# 网格填充 / 显示
+地面网格的填充方式和颜色等显示选项。
+
+== Draw:X.Map1; Draw:X.Map2; Draw:Y.Map1; Draw:Y.Map2; Draw:Z.Map1; Draw:Z.Map2; Draw:X.One; Draw:Y.One; Draw:Z.One; Draw:X.Switch; Draw:Y.Switch; Draw:Z.Switch
+# 参考图（Grid 贴图）
+给 X/Y/Z 三个网格平面加载参考图片（前视图、侧视图），做三视图建模时使用。Map1、Map2 可放正反两张图。
+- 先在「纹理」面板导入图片并选中，再点这里的 Map 按钮把它放到网格上。
+- 也可以用 Z插件 › 图像平面（Image Plane）插件。
+
+== Draw:X.Scale; Draw:Y.Scale; Draw:Z.Scale; Draw:X.Rotate; Draw:Y.Rotate; Draw:Z.Rotate; Draw:X.Flip; Draw:Y.Flip; Draw:Z.Flip; Draw:X.Inverse; Draw:Y.Inverse; Draw:Z.Inverse; Draw:X.Horizontal Offset; Draw:Y.Horizontal Offset; Draw:Z.Horizontal Offset; Draw:X.Vertical Offset; Draw:Y.Vertical Offset; Draw:Z.Vertical Offset; Draw:X.Angle; Draw:Y.Angle; Draw:Z.Angle; Draw:X.Adjust; Draw:Y.Adjust; Draw:Z.Adjust; Draw:X.PLine; Draw:Y.PLine; Draw:Z.PLine
+# 参考图调整
+调整网格平面上参考图的缩放、旋转、翻转、反相、偏移，使参考图对齐模型。
+
+== Draw:Snap; Draw:SnapToMesh; Draw:SnapToAll; Draw:SnapToAxis; Draw:SnapToSBox
+# 吸附（Snap）
+网格和笔划吸附选项：吸附到网格、所有网格、坐标轴、阴影盒。
+
+== Draw:Open; Draw:Save
+# 打开 / 保存（绘制设置）
+保存和读取绘制设置（笔刷大小、强度等的预设）。
+
+== Draw:Snapshot To Grid; Draw:Snapshot Image Size
+# 快照到网格
+把当前视图拍照放到网格平面上，作为参考。
+
+== Draw:Width; Draw:Height; Draw:Depth; Draw:Imbed
+# 2.5D 笔刷尺寸
+2.5D 绘画时笔刷的宽、高、深度和嵌入量。
+
+== Draw:Channels:*
+# 通道（Channels）
+2.5D 绘画的通道选项（Z 容差、材质覆盖、前后层次）。3D 雕刻一般不用。
+
+== Draw:Project On Mesh
+# 投射到网格
+把绘制投射到网格表面。
+
+== Edit:*
+# 编辑（Edit）
+撤销 / 重做。ZBrush 每个工具有自己的撤销历史。
+
+== Edit:Undo
+# 撤销（Undo）
+撤销上一步操作。
+- 撤销步数在「首选项 › 撤销历史」设置。
+- 也可以拖动画布顶部的撤销历史条回到任意一步（Undo History）。
+> Ctrl+Z
+
+== Edit:Redo
+# 重做（Redo）
+恢复被撤销的操作。
+> Ctrl+Shift+Z
+
+== Edit:SpotLight:Undo; Edit:SpotLight:Redo
+# Spotlight 撤销 / 重做
+撤销 Spotlight 中对图像的调整。
+
+== Edit:Tool:*; Edit:Tool:Store; Edit:Tool:Restore Placement
+# 工具位置
+存储和恢复模型在画布上的位置和视角。
+
+== Document:*
+# 文档（Document）
+画布（文档）的设置：尺寸、背景色、导出截图、缩放画布等。注意画布本身是 2.5D 的“图像”，3D 模型是放在画布上编辑的。
+
+== Document:New Document
+# 新建文档（New Document）
+清空画布，新建一个文档。
+! 会清掉画布上的 2.5D 图像；3D 模型仍在工具列表中，可以重新拖出来按 T 编辑。
+
+== Document:Open; Document:Save; Document:Save As; Document:Revert
+# 打开 / 保存文档（.ZBR）
+保存的是 2.5D 画布文档（.ZBR），不是 3D 模型！保存模型请用「工具 › 另存为（.ZTL）」或「文件 › 另存为（.ZPR）」。
+
+== Document:Import; Document:Export
+# 导入 / 导出图片
+把图片导入为画布背景，或把当前画布导出为图片（截图）。
+- 想要高质量渲染图：先 BPR 渲染（Shift+R），再在这里导出。
+
+== Document:Export Screen Grab
+# 导出屏幕截图
+把当前画布显示内容直接导出为图片。
+
+== Document:Back; Document:Border; Document:Border2; Document:Range; Document:Center; Document:Rate
+# 背景（Back）
+画布背景颜色和渐变：点 Back 后在画布上拖到想要的颜色取色；Range、Center、Rate 控制渐变。
+
+== Document:Width; Document:Height; Document:Pro; Document:Resize; Document:Double; Document:Half; Document:Crop
+# 文档尺寸
+设置画布像素大小（Pro 锁定比例），点 Resize 应用。渲染出图前设好尺寸，例如 1920×1080 或 2 倍尺寸。
+! Resize 会清掉画布上的 2.5D 内容，3D 模型需要重新拖出来。
+
+== Document:WSize
+# 窗口大小（WSize）
+把文档尺寸设为当前窗口画布区域的大小。
+
+== Document:Save As Startup Doc
+# 设为启动文档
+把当前文档设置（尺寸、背景）设为 ZBrush 启动时的默认文档。
+
+== Document:Zoom; Document:Actual; Document:AA Half; Document:In; Document:Out; Document:Zoom Doc; Document:Scroll Doc
+# 画布缩放
+- Zoom Doc / Scroll Doc：缩放、平移整个画布（不是 3D 视角）。
+- Actual 实际像素（0），AA Half 抗锯齿半尺寸显示（Ctrl+0），In / Out 放大缩小（+ / -）。
+
+== Document:StoreDepthHistory; Document:DeleteDepthHistory
+# 深度历史
+2.5D 用的深度历史记录。
+
+== Document:Lightbox
+# 灯箱 › 文档
+在灯箱中浏览文档。
+
+== Document:PaintStop:*
+# PaintStop（插件）
+数字绘画插件，模拟各种传统画具在画布上绘制 2D 画面。
+
+== Document:ZAppLink Properties:*; Document:ZAppLink Document
+# ZAppLink
+与 Photoshop 等外部图像软件联动：把当前视角送到 PS 里绘制，回来后投射到模型。
+
+== File:*
+# 文件（File）
+打开 / 保存项目（.ZPR）。项目包含所有工具、画布、材质、灯光等完整场景。
+
+== File:Open
+# 打开项目（Open）
+打开 .ZPR 项目文件（会替换当前场景）。
+> Ctrl+O
+
+== File:Save As
+# 项目另存为（Save As）
+把整个场景（所有工具及其子工具、画布、材质、灯光、相机）保存为 .ZPR 项目。日常保存工作推荐用它。
+> Ctrl+S
+
+== File:Revert
+# 还原（Revert）
+重新打开最近保存的项目版本，放弃之后的所有修改。
+
+== File:UndoHistory
+# 保存撤销历史（UndoHistory）
+保存项目时同时保存撤销历史（文件会大很多）。打开后可以继续撤销到保存前的状态。
+
+== File:Project Notes; File:Edit
+# 项目备注
+给项目写备注说明。
+
+== File:Lightbox
+# 灯箱 › 项目
+在灯箱中浏览项目文件。
+
+== File:Open XMD ToolBox
+# XMD 工具箱
+（2022）打开 XMD 工具箱插件，提供额外的建模辅助工具。
+
+== File:TimeLine:*
+# 时间线（TimeLine）
+保存 / 读取时间线（动画关键帧）文件。
+
+== Marker:*
+# 标记（Marker）
+2.5D/旧版功能：在画布上标记模型位置，用于 ZSphere 等旧流程。一般不需要。
+
+== Picker:*
+# 拾取器（Picker）
+设置笔刷在 2.5D 画布上拾取深度、方向、颜色、材质的方式（Once 只拾取一次 / Cont 连续拾取）。3D 雕刻时极少需要改。
+
+== Stencil:*
+# 模板（Stencil）
+把 Alpha 变成一张覆盖在画布上的“模板”（例如做纹理喷涂、刻花纹），笔刷只在模板白色区域起作用。
+- 在「Alpha」面板点 Make St 生成模板；按空格可以调整模板位置。
+- Stencil On 开关模板，Show 显示/隐藏（Ctrl+H）。
+
+== Stencil:Stencil On
+# 开启模板（Stencil On）
+开启/关闭模板的作用。
+> Alt+H
+
+== Stencil:Show
+# 显示模板（Show）
+显示/隐藏模板（隐藏后不起作用）。
+> Ctrl+H
+
+== Layer:*
+# 层（Layer，2.5D）
+2.5D 画布的图层，不是 3D 雕刻图层（3D 图层在「工具 › 图层」）。一般 3D 雕刻用不到。
+
+== Layer:Bake
+# 烘焙（Bake，2.5D 层）
+把 2.5D 层内容烘焙。
+> Shift+B

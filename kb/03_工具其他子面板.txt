@@ -1,0 +1,650 @@
+// ZBrush 学习指南 知识库：工具面板的其他子面板
+
+== Tool:ArrayMesh:*
+# 阵列网格（ArrayMesh）
+把当前子工具按设定的偏移、旋转、缩放重复复制出很多份（直线阵列、环形阵列、螺旋等），可以实时调整。适合楼梯、链条、齿轮齿、铆钉排、花瓣等。
+- 点 Array Mesh 开启；Repeat 设数量；Offset / Rotate / Scale 设每份之间的变化（配合 Transpose 开关在画布上直接拖动）。
+- Chain 让每一份基于上一份累积变换，可以做螺旋；Pattern 可以跳过某几份。
+- 满意后点 Make Mesh 转成真实网格。
+
+== Tool:NanoMesh:*
+# 纳米网格（NanoMesh）
+把一个小网格（来自 InsertMesh 笔刷）实例化地铺在多边形表面上：每个多边形放一个，可以随机大小、旋转、偏移。适合鳞片、铆钉、毛刺等大量重复细节。
+- 用 NanoMesh 类笔刷在模型上插入，或在遮罩区域上画；然后在这里调 Size、Offset、Rotation 和随机变化（带 Var 的滑条）。
+- 实例不占太多内存，需要真实网格时用 One To Mesh / All To Brush 等转换。
+
+== Tool:Thick Skin:*
+# 厚皮肤（Thick Skin）
+给单面网格添加实时的厚度显示，类似动态细分里的 Thickness。
+
+== Tool:Layers:*
+# 图层（3D Layers）
+雕刻图层：把一次雕刻或绘制的改动记录在单独的图层里，可以调强度（滑块）、开关、删除，不破坏底层。适合做表情、试不同细节方案。
+- 点 New 新建图层，图层右侧的圆点（REC）亮时表示正在记录到这个图层。
+- 图层强度可以是负数或大于 1，用来反向或夸张效果。
+! 记录图层时不能改变拓扑；在有图层的模型上切换细分级别后雕刻，要注意记录在哪个级别。
+
+== Tool:Layers:New
+# 新建图层（New）
+新建一个雕刻图层并进入记录状态。之后的雕刻、绘制会存在这个图层里。
+
+== Tool:Layers:Bake All
+# 烘焙全部（Bake All）
+把所有图层按当前强度合并进模型本体，图层清空。
+
+== Tool:Layers:Invert
+# 反转（Invert）
+把图层的效果反向（凸变凹）。
+
+== Tool:Layers:Split
+# 拆分（Split）
+把当前图层拆成新的子工具。
+
+== Tool:Layers:Merge Down
+# 向下合并（Merge Down）
+把当前图层与下面的图层合并。
+
+== Tool:Layers:Import MDD; Tool:Layers:MDD Speed; Tool:Layers:Record Deformation Animation
+# MDD 动画
+导入 MDD 顶点动画为图层序列，或把形变记录为动画。用于从动画软件带入形变。
+
+== Tool:FiberMesh:*
+# 纤维网格（FiberMesh）
+在模型表面（通常是遮罩区域）生长毛发、草、毛刷等纤维。可以用专门的 Groom 笔刷梳理。
+- 流程：遮罩要长毛的区域 → 在 Lightbox 选预设或调参数 → Preview 预览 → Accept 生成为新子工具 → 用 Groom 笔刷梳理。
+- MaxFibers 纤维数量；Length 长度；Coverage 粗细；Gravity 下垂；Clumps 成簇。
+- 带 V 的滑条（LeV、CoV…）是随机变化量。
+! 纤维数量大很吃内存和显存，先用少量预览。
+
+== Tool:FiberMesh:Preview
+# 预览（Preview）
+按当前参数预览纤维效果（不会生成子工具）。
+
+== Tool:FiberMesh:Accept
+# 接受（Accept）
+把预览的纤维生成为新子工具。
+
+== Tool:FiberMesh:MaxFibers
+# 最大纤维数（MaxFibers）
+纤维的数量（单位：千）。越多越密，但越慢。
+
+== Tool:FiberMesh:Length
+# 长度（Length）
+纤维长度。
+
+== Tool:FiberMesh:Coverage
+# 覆盖（Coverage）
+纤维粗细。
+
+== Tool:FiberMesh:Gravity
+# 重力（Gravity）
+纤维受重力下垂的程度。
+
+== Tool:FiberMesh:Clumps
+# 成簇（Clumps）
+让纤维聚成一缕一缕。
+
+== Tool:FiberMesh:Segments
+# 段数（Segments）
+每根纤维的分段数。越多越能弯曲，面数也越多。
+
+== Tool:FiberMesh:Export Curves
+# 导出曲线（Export Curves）
+把纤维导出为曲线（如 .abc/.obj 曲线），用于其他软件的毛发系统。
+
+== Tool:Preview:*
+# 预览（Preview）
+工具的小预览窗口，可以拖动旋转来查看模型；Store / Restore 保存和恢复预览角度。
+
+== Tool:Surface:*
+# 表面（Surface，NoiseMaker）
+给表面添加程序噪波（皮肤毛孔、石头纹理、Alpha 平铺等），先作为预览显示，满意后再应用到网格。
+- 点 Noise 开启，点 Edit 打开 NoiseMaker 详细编辑（可加载 Alpha 作为噪波）。
+- Apply To Mesh 把噪波真正刻进网格（需要足够面数才有细节）。
+- MaskByNoise / UnmaskByNoise 用噪波生成遮罩。
+
+== Tool:Surface:Noise
+# 噪波（Noise）
+开启/关闭表面噪波预览。
+
+== Tool:Surface:Edit
+# 编辑（Edit）
+打开 NoiseMaker 窗口，选择噪波类型、Alpha、缩放、强度，并可用曲线控制。
+
+== Tool:Surface:Apply To Mesh
+# 应用到网格（Apply To Mesh）
+把预览的噪波真正雕进网格里。网格面数要足够，否则细节出不来。
+
+== Tool:Surface:MaskByNoise; Tool:Surface:UnmaskByNoise
+# 用噪波生成遮罩
+按噪波的明暗生成遮罩，可以用于做随机分布的细节区域。
+
+== Tool:Deformation:*
+# 变形（Deformation）
+对整个子工具（或未遮罩部分）做整体变形：抛光、松弛、对称化、弯曲、扭转、膨胀、球化等。
+- 滑条右边的小字母 X/Y/Z 选择作用轴；滑条拖动后立即生效。
+- 遮罩的部分不会被影响，所以可以只对局部做变形。
+
+== Tool:Deformation:Unify
+# 统一（Unify）
+把子工具缩放并移动到 ZBrush 标准大小（适配画布），尺寸单位会变化。
+! 会改变真实尺寸，3D 打印定好尺寸的模型不要点。
+
+== Tool:Deformation:Mirror
+# 镜像（Mirror）
+沿所选轴把整个子工具翻转（不是对称复制）。想左右对称合并用「几何体 › 镜像并焊接」。
+
+== Tool:Deformation:Polish
+# 抛光（Polish）
+整体抛光平滑表面，同时尽量保持大形，正负值都可用。
+
+== Tool:Deformation:Polish By Features
+# 按特征抛光（Polish By Features）
+抛光时保持锐利的特征边（硬边、折边），适合硬表面。
+
+== Tool:Deformation:Polish By Groups
+# 按组抛光（Polish By Groups）
+抛光时保持多边形组边界的锐利。
+
+== Tool:Deformation:Polish Crisp Edges
+# 抛光锐边（Polish Crisp Edges）
+把多边形组边界抛光得更锐利干脆。
+
+== Tool:Deformation:Relax
+# 松弛（Relax）
+让网格的点分布更均匀，减少拉伸，形状尽量保持。
+
+== Tool:Deformation:Relax Plane Grid; Tool:Deformation:Morph to Grid
+# 松弛平面网格 / 变形为网格
+把平面网格整理成规则网格。
+
+== Tool:Deformation:Smart ReSym
+# 智能重新对称（Smart ReSym）
+让模型重新左右对称（以一侧为准），即使模型不在世界中心或被摆过姿势也能尝试识别对称。
+- 正方向一侧覆盖负方向一侧，方向由所选轴决定。
+
+== Tool:Deformation:ReSym
+# 重新对称（ReSym）
+以模型一侧为准重新对称另一侧（要求拓扑对称、模型对齐中心）。
+
+== Tool:Deformation:Offset
+# 偏移（Offset）
+沿所选轴整体移动子工具。
+
+== Tool:Deformation:Rotate
+# 旋转（Rotate）
+绕所选轴整体旋转子工具。
+
+== Tool:Deformation:Size
+# 大小（Size）
+沿所选轴整体缩放子工具。
+
+== Tool:Deformation:Bend; Tool:Deformation:SBend
+# 弯曲（Bend / SBend）
+沿所选轴整体弯曲；SBend 为 S 形弯曲。
+
+== Tool:Deformation:Skew; Tool:Deformation:SSkew
+# 倾斜（Skew / SSkew）
+沿所选轴整体倾斜。
+
+== Tool:Deformation:Flatten; Tool:Deformation:SFlatten; Tool:Deformation:RFlatten
+# 压平（Flatten）
+把网格沿所选轴压平；S、R 前缀为不同方式（单侧、径向）。
+
+== Tool:Deformation:Twist
+# 扭转（Twist）
+沿所选轴扭转。
+
+== Tool:Deformation:Taper
+# 锥化（Taper）
+沿所选轴一头大一头小地缩放。
+
+== Tool:Deformation:Squeeze
+# 挤压（Squeeze）
+沿所选轴中间挤细或鼓起。
+
+== Tool:Deformation:Noise
+# 噪波（Noise）
+给整个表面加随机起伏。
+
+== Tool:Deformation:Smooth
+# 平滑（Smooth）
+整体平滑网格（比 Polish 更软，会损失大形）。
+
+== Tool:Deformation:Contrast
+# 对比（Contrast）
+增强凹凸对比，让细节更明显。
+
+== Tool:Deformation:Inflate
+# 膨胀（Inflate）
+沿法线方向整体鼓起或缩小（负值）。做厚度、微调粗细很方便。
+
+== Tool:Deformation:Inflate Balloon
+# 气球膨胀（Inflate Balloon）
+像吹气球一样膨胀，形状会变得更圆。
+
+== Tool:Deformation:Spherize
+# 球化（Spherize）
+把形状往球形推。
+
+== Tool:Deformation:Gravity
+# 重力（Gravity）
+模拟重力，让网格向下垂坠。
+
+== Tool:Deformation:Perspective
+# 透视（Perspective）
+对网格做透视变形。
+
+== Tool:Deformation:Repeat To Active; Tool:Deformation:Repeat To Other; Tool:Deformation:Repeat To Folder
+# 重复到其他子工具
+把上一次变形操作重复应用到当前（Active）、其他所有（Other）或同文件夹的子工具上。
+
+== Tool:Masking:*
+# 遮罩（Masking）
+遮罩的区域（显示为深色）不会被雕刻和大多数操作影响。这里提供遮罩的整体操作：反转、清除、模糊、锐化、扩展收缩，以及按曲率、AO、法线、颜色等自动生成遮罩。
+- 画遮罩：按住 Ctrl 在模型上涂；Ctrl+Alt 擦除遮罩；Ctrl 在空白处点一下反转，Ctrl 在空白处拖一下清除。
+- Ctrl 点模型可以模糊遮罩边缘。
+
+== Tool:Masking:ViewMask
+# 显示遮罩（ViewMask）
+显示/隐藏遮罩的深色显示（遮罩仍然生效，只是看不见）。
+
+== Tool:Masking:Inverse
+# 反转（Inverse）
+反转遮罩：遮罩的变成未遮罩，反之亦然。
+> Ctrl+I，或按住 Ctrl 在画布空白处单击
+
+== Tool:Masking:Clear
+# 清除（Clear）
+清除全部遮罩。
+> 按住 Ctrl 在画布空白处拖一下
+
+== Tool:Masking:MaskAll
+# 全部遮罩（MaskAll）
+遮罩整个子工具。
+> Ctrl+A
+
+== Tool:Masking:BlurMask
+# 模糊遮罩（BlurMask）
+让遮罩边缘变柔和（渐变）。也可以按住 Ctrl 在模型上单击。
+
+== Tool:Masking:SharpenMask
+# 锐化遮罩（SharpenMask）
+让遮罩边缘更硬。也可以按住 Ctrl+Alt 在模型上单击。
+
+== Tool:Masking:GrowMask
+# 扩展遮罩（GrowMask）
+把遮罩向外扩大一圈。
+
+== Tool:Masking:ShrinkMask
+# 收缩遮罩（ShrinkMask）
+把遮罩向内缩小一圈。
+
+== Tool:Masking:BoostMask; Tool:Masking:DiluteMask
+# 加强 / 减弱遮罩
+加强或减弱遮罩的浓度（部分遮罩变得更深或更浅）。
+
+== Tool:Masking:Mask Changed Points
+# 遮罩改动过的点（Mask Changed Points）
+遮罩自上次存储形变目标等以来被修改过的点。
+
+== Tool:Masking:Create Alpha
+# 创建 Alpha（Create Alpha）
+把当前遮罩转换成一张 Alpha 图。
+
+== Tool:Masking:MaskByFeature; Tool:Masking:Border; Tool:Masking:Groups; Tool:Masking:Crease
+# 按特征遮罩（Mask By Feature）
+按网格特征自动生成遮罩：Border 开放边界、Groups 多边形组边界、Crease 折边。三个开关可以组合，然后点 MaskByFeature。
+
+== Tool:Masking:MaskByDraft; Tool:Masking:DraftAngle; Tool:Masking:SetDir; Tool:Masking:InvDir
+# 按拔模角遮罩（Mask By Draft）
+按相对某个方向（SetDir 设定为当前视角）的拔模角生成遮罩，用于模具设计判断倒扣区域。
+
+== Tool:Masking:Mask Ambient Occlusion; Tool:Masking:Occlusion Intensity; Tool:Masking:AO ScanDist; Tool:Masking:AO Aperture
+# 按环境光遮蔽遮罩（Mask Ambient Occlusion）
+把凹陷、缝隙等不易受光的地方遮罩起来，可用于绘制脏迹、阴影色。
+
+== Tool:Masking:Mask By Cavity; Tool:Masking:Intensity; Tool:Masking:Cavity Profile
+# 按凹陷遮罩（Mask By Cavity）
+按表面的凹凸（曲率）生成遮罩：凹处被遮罩。常用于给缝隙上暗色、凸起处画高光，或者保护细节后再整体操作。
+- Cavity Profile 曲线控制遮罩分布；反转遮罩可以选中凸起部分。
+
+== Tool:Masking:Mask By Depth; Tool:Masking:Blur Depth; Tool:Masking:Depth Profile
+# 按深度遮罩（Mask By Depth）
+按离模型表面的深度生成遮罩。
+
+== Tool:Masking:Mask By Normals; Tool:Masking:Blur Normals; Tool:Masking:Normals Profile
+# 按法线遮罩（Mask By Normals）
+按表面朝向（相对当前视角）生成遮罩：朝向你的地方被遮罩。
+
+== Tool:Masking:Mask By Smoothness; Tool:Masking:Range; Tool:Masking:Falloff
+# 按平滑度遮罩（Mask By Smoothness）
+按表面平滑或粗糙程度生成遮罩。
+
+== Tool:Masking:Mask PeaksAndValleys; Tool:Masking:PVRange; Tool:Masking:PVCoverage
+# 按峰谷遮罩（Mask Peaks And Valleys）
+遮罩表面细节的高点（峰）或低点（谷），比 Cavity 更适合细小纹理。
+
+== Tool:Masking:Mask By Polypaint; Tool:Masking:Mask By Intensity; Tool:Masking:Mask By Hue; Tool:Masking:Mask By Saturation
+# 按多边形绘制颜色遮罩
+按顶点颜色的亮度、色相或饱和度生成遮罩。
+
+== Tool:Masking:Mask By Alpha; Tool:Masking:Intens; Tool:Masking:Blend; Tool:Masking:Mask Alpha; Tool:Masking:Mask Txtr; Tool:Masking:Mask Intensity
+# 按 Alpha / 纹理遮罩
+用当前 Alpha 或纹理贴图（按 UV）生成遮罩。
+
+== Tool:Masking:FiberMask; Tool:Masking:FiberUnmask; Tool:Masking:FiberMask Profile
+# 纤维遮罩
+沿 FiberMesh 纤维的长度方向遮罩（例如只梳理发梢）。
+
+== Tool:Masking:Go To Unmasked Center
+# 转到未遮罩中心（Go To Unmasked Center）
+把 Gizmo/Transpose 的轴心移到未遮罩区域的中心。
+
+== Tool:Masking:Apply; Tool:Masking:Blur; Tool:Masking:Mask Adjust Profile
+# 调整遮罩（Mask Adjust）
+用 Mask Adjust Profile 曲线重新映射现有遮罩的浓淡，Blur 为模糊，点 Apply 执行。
+
+== Tool:Masking:Flip By Posable Symmetry; Tool:Masking:Mirror By Posable Symmetry
+# 按姿态对称翻转 / 镜像遮罩
+在使用了「可摆姿态对称（Posable Symmetry）」的模型上，把遮罩翻转或镜像到另一侧。
+
+== Tool:Visibility:*
+# 可见性（Visibility）
+控制网格局部的显示/隐藏。被隐藏的部分不会被雕刻，很多操作（Del Hidden、Split Hidden、Edge Loop、Crease）也基于可见/隐藏。
+- Ctrl+Shift 框选：只显示框内；Ctrl+Shift+Alt 框选：隐藏框内；Ctrl+Shift 点空白处：全部显示；Ctrl+Shift 在模型上点：只显示该组。
+- Ctrl+Shift 在空白处拖一下：反转可见。
+
+== Tool:Visibility:HidePt; Tool:Visibility:ShowPt
+# 隐藏点 / 显示点
+按点的遮罩情况隐藏或显示多边形（遮罩的点）。
+
+== Tool:Visibility:Grow; Tool:Visibility:Shrink; Tool:Visibility:Grow All; Tool:Visibility:Outer Ring; Tool:Visibility:Grow To Polygroups
+# 扩展 / 收缩可见区域
+把可见区域向外扩一圈（Grow）、向内缩一圈（Shrink）、全部显示、只显示外圈，或扩展到完整的多边形组。
+
+== Tool:Polygroups:*
+# 多边形组（Polygroups）
+多边形组就是给面分区上色（只是标记，不是材质）。它是 ZBrush 里最重要的“选择工具”：可以按组隐藏/显示、遮罩、拆分、引导 ZRemesher、做面板、做折边。
+- 按 Shift+F 显示/隐藏网格线和组颜色。
+- Ctrl+Shift 点模型上的某个组 = 只显示这个组。
+- Ctrl+W：把可见部分（或未遮罩部分）设成一个新组。
+
+== Tool:Polygroups:Auto Groups
+# 自动分组（Auto Groups）
+按“互不相连的网格块”自动分组：每个独立零件一个组。
+
+== Tool:Polygroups:Uv Groups
+# 按 UV 分组（Uv Groups）
+按 UV 岛分组：每个 UV 岛一个组。
+
+== Tool:Polygroups:Auto Groups With UV
+# 按 UV 自动分组
+同时考虑网格块和 UV 岛进行分组。
+
+== Tool:Polygroups:Merge Similar Groups
+# 合并相似组
+把形状相似的组合并为同一组。
+
+== Tool:Polygroups:Merge Stray Groups
+# 合并零散组（Merge Stray Groups）
+把很小的零散组合并到周围的大组里，清理杂乱分组。
+
+== Tool:Polygroups:Regroup By Edges; Tool:Polygroups:Edge Sensitivity
+# 按边重新分组
+按网格边的转折自动分组，Edge Sensitivity 控制灵敏度。
+
+== Tool:Polygroups:Groups By Normals; Tool:Polygroups:MaxAngle
+# 按法线分组（Groups By Normals）
+按表面朝向分组：角度差小于 MaxAngle 的相邻面归为一组。适合给硬表面模型按平面分组。
+
+== Tool:Polygroups:GroupVisible
+# 可见部分成组（GroupVisible）
+把当前可见的所有面设成一个新组。
+> Ctrl+W
+
+== Tool:Polygroups:Coverage; Tool:Polygroups:Clstr
+# 覆盖 / 簇（Coverage / Clstr）
+配合 ReGroupVisible：把可见部分随机分成若干组，Coverage 和 Clstr 控制组的大小和成簇程度。
+
+== Tool:Polygroups:ReGroupVisible
+# 重新分组可见（ReGroupVisible）
+把可见部分随机分成多个组。
+
+== Tool:Polygroups:Group Front; Tool:Polygroups:Angle; Tool:Polygroups:Additive
+# 按正面分组（Group Front）
+把朝向当前视角的面设为一组。
+
+== Tool:Polygroups:Group Masked
+# 遮罩部分成组（Group Masked）
+把遮罩的区域设为一个新组。
+
+== Tool:Polygroups:Group Masked Clear Mask
+# 遮罩成组并清除遮罩
+把遮罩区域设成新组，同时清除遮罩。
+
+== Tool:Polygroups:PolishGP
+# 组抛光（PolishGP）
+平滑多边形组的边界线，让组边界不再锯齿状。
+
+== Tool:Polygroups:Group As Dynamesh Sub
+# 作为 DynaMesh 减法组
+把当前组标记为 DynaMesh 时的“减法”部分。
+
+== Tool:Polygroups:From Polypaint; Tool:Polygroups:PTolerance
+# 从多边形绘制分组（From Polypaint）
+按顶点颜色分组：同一种颜色的区域成为一组。先用颜色画出分区，再一键分组，非常直观。
+
+== Tool:Polygroups:From Masking; Tool:Polygroups:MTolerance
+# 从遮罩分组（From Masking）
+按遮罩区域分组（可以处理多块分离的遮罩）。
+
+== Tool:Polygroups:Groups Changed Points
+# 改动点成组
+把最近修改过的点设为一组。
+
+== Tool:Contact:*
+# 接触（Contact）
+用于让配件（如衣服、首饰）在模型摆姿势后保持贴合在接触点上。C1~C3 记录接触点，Apply 应用。
+
+== Tool:Morph Target:*
+# 形变目标（Morph Target）
+保存一份网格形状作为参考，之后可以用 Morph 笔刷把雕坏的局部“刷回”原样，或用 Switch 在两种形状间切换。
+- 常用：开始大改之前点 StoreMT 存一份；改坏了用 Morph 笔刷局部恢复。
+! 有形变目标时，部分操作（如修改拓扑、细分）不可用，用完记得 DelMT。
+
+== Tool:Morph Target:StoreMT
+# 存储形变目标（StoreMT）
+把当前形状存为形变目标。
+
+== Tool:Morph Target:Switch
+# 切换（Switch）
+在当前形状和存储的形变目标之间切换。
+
+== Tool:Morph Target:DelMT
+# 删除形变目标（DelMT）
+删除存储的形变目标。
+
+== Tool:Morph Target:CreateDiff Mesh
+# 生成差异网格（CreateDiff Mesh）
+生成一个新工具，表示当前形状与形变目标之间的差异（例如做衣服的厚度、可用于 3D 打印对比）。
+
+== Tool:Morph Target:Morph
+# 混合（Morph）
+按百分比在形变目标和当前形状之间混合。
+
+== Tool:Morph Target:Project Morph
+# 投射形变（Project Morph）
+把形变目标的形状投射到当前网格上。
+
+== Tool:Polypaint:*
+# 多边形绘制（Polypaint）
+直接给网格的顶点上色（不需要 UV 和贴图）。颜色精度取决于面数。
+- 画之前要打开 Colorize，并在顶部把 Rgb 打开、Zadd/Zsub 关闭，否则会一边上色一边雕刻。
+- 最后可以用 UV + New From Polypaint 转成贴图。
+
+== Tool:Polypaint:Colorize
+# 着色（Colorize）
+开启多边形绘制显示。关闭时颜色不显示（但保留）。
+
+== Tool:Polypaint:Grd
+# 渐变（Grd）
+多边形颜色在点之间用渐变插值显示。
+
+== Tool:Polypaint:Polypaint From Texture
+# 从贴图生成多边形绘制
+把当前贴图（通过 UV）转换为顶点颜色。
+
+== Tool:Polypaint:Polypaint From Polygroups
+# 从多边形组生成颜色
+用多边形组的颜色填充顶点颜色。
+
+== Tool:Polypaint:Adjust Colors
+# 调整颜色（Adjust Colors）
+整体调整多边形绘制的色相、饱和度、亮度、对比度（只影响未遮罩部分）。
+
+== Tool:Polypaint:From Draft; Tool:Polypaint:DraftAngle; Tool:Polypaint:SetDir; Tool:Polypaint:InvDir
+# 拔模角上色（From Draft）
+按拔模角给模型上色（绿色可脱模、红色倒扣），用于模具和 3D 打印分析。
+
+== Tool:Polypaint:From Thickness; Tool:Polypaint:Quality; Tool:Polypaint:Min Thickness; Tool:Polypaint:Max Thickness
+# 按厚度上色（From Thickness）
+分析模型各处壁厚并用颜色显示（低于 Min Thickness 的地方显示红色），3D 打印前检查薄壁非常有用。
+
+== Tool:UV Map:*
+# UV 贴图（UV Map）
+生成和调整简单的自动 UV（GUVTiles、PUVTiles、AUVTiles），设置贴图尺寸。复杂、好看的 UV 推荐用 Z插件 里的 UV Master。
+- UV Map Size 决定之后烘焙贴图（法线、置换、纹理）的分辨率。
+! 删除或改变拓扑（DynaMesh、ZRemesher）会丢失 UV。
+
+== Tool:UV Map:Morph UV
+# 变形到 UV（Morph UV）
+把模型显示为展开的 UV 平面，查看拉伸、在 UV 空间里绘制。再点一次恢复。
+
+== Tool:UV Map:Delete UV
+# 删除 UV（Delete UV）
+删除当前子工具的 UV。
+
+== Tool:UV Map:UV Map Size; Tool:UV Map:512; Tool:UV Map:1024; Tool:UV Map:2048; Tool:UV Map:4096
+# UV 贴图尺寸
+烘焙贴图（纹理、法线、置换）时使用的分辨率。
+
+== Tool:UV Map:GUVTiles
+# GUVTiles（组 UV 块）
+按“组/区域”自动生成 UV 块，比 AUVTiles 利用率高、拉伸小，但不可读（不适合手绘贴图）。
+
+== Tool:UV Map:PUVTiles
+# PUVTiles
+按点生成均匀的 UV 块，每个面面积大致相同。
+
+== Tool:UV Map:AUVTiles
+# AUVTiles
+自适应 UV 块：每个多边形一个 UV 块，按面积分配。烘焙置换贴图可用，但贴图不可读。
+
+== Tool:UV Map:Uvc; Tool:UV Map:Uvp; Tool:UV Map:Uvs; Tool:UV Map:Uvb; Tool:UV Map:Uvbt; Tool:UV Map:UVTile
+# 简单投影 UV
+Uvc 柱面、Uvp 平面、Uvs 球面、Uvb 立方体、Uvbt 立方体（另一种）、UVTile 每面一块——简单的投影式 UV，一般只用于测试。
+
+== Tool:UV Map:Switch U<>V; Tool:UV Map:Cycle UV; Tool:UV Map:Flip U; Tool:UV Map:Flip V
+# UV 翻转 / 交换
+交换 U、V 方向或翻转 UV，修正贴图方向不对的问题。
+
+== Tool:Texture Map:*
+# 纹理贴图（Texture Map）
+给子工具加载、查看、生成颜色贴图（依赖 UV）。常用：New From Polypaint 把顶点颜色烘焙成贴图，然后 Clone Txtr 再到「纹理」面板导出。
+
+== Tool:Texture Map:New From Polypaint
+# 从多边形绘制生成贴图（New From Polypaint）
+按 UV 把顶点颜色烘焙成一张纹理贴图。需要先有 UV，并在 UV 贴图面板设好尺寸。
+
+== Tool:Texture Map:Clone Txtr
+# 克隆纹理（Clone Txtr）
+把子工具的纹理复制到「纹理」面板，便于导出为图片。
+
+== Tool:Texture Map:New From Masking; Tool:Texture Map:New From UV Map; Tool:Texture Map:New From UV Check; Tool:Texture Map:New From Vertex Order; Tool:Texture Map:New From Poly Order
+# 生成其他贴图
+从遮罩、UV 布局、UV 检查图等生成纹理（UV Check 可以看出 UV 拉伸和重叠）。
+
+== Tool:Displacement Map:*
+# 置换贴图（Displacement Map）
+把高细分级别和低模之间的高度差烘焙成置换贴图（需要 UV），供其他软件渲染时还原细节。
+- 先切到最低细分级别（或你要导出的那一级）再创建。
+- 常用 Z插件 › 多重贴图导出器（Multi Map Exporter）一次导出全部贴图，更方便。
+
+== Tool:Displacement Map:Create DispMap
+# 生成置换贴图（Create DispMap）
+按当前设置烘焙置换贴图。
+
+== Tool:Displacement Map:Create And Export Map
+# 生成并导出（Create And Export Map）
+生成置换贴图并直接导出为文件（可选 32 位 EXR）。
+
+== Tool:Displacement Map:32Bit; Tool:Displacement Map:Mid; Tool:Displacement Map:Intensity; Tool:Displacement Map:Scale; Tool:Displacement Map:Adaptive; Tool:Displacement Map:DPSubPix; Tool:Displacement Map:SmoothUV; Tool:Displacement Map:3 Channels; Tool:Displacement Map:Flip V; Tool:Displacement Map:Mode
+# 置换贴图选项
+- 32Bit：输出 32 位浮点（推荐，渲染器无需调中间值）。
+- Mid：中间灰值；Intensity / Scale：强度和缩放。
+- Adaptive、DPSubPix：更精确的采样；SmoothUV：使用平滑 UV。
+- Flip V：上下翻转（多数软件需要）。
+
+== Tool:Normal Map:*
+# 法线贴图（Normal Map）
+从高细分级别烘焙法线贴图到低模（需要 UV），用于游戏等实时渲染。
+- Tangent：切线空间（游戏常用）；关闭为物体空间。
+- FlipG：翻转绿色通道（DirectX 与 OpenGL 规范不同时使用）。
+
+== Tool:Normal Map:Create NormalMap
+# 生成法线贴图（Create NormalMap）
+按当前设置烘焙法线贴图，然后用 Clone NM 复制到纹理面板导出。
+
+== Tool:Vector Displacement Map:*
+# 矢量置换贴图（VDM）
+烘焙可以记录“侧向偏移”的置换贴图（能表现倒扣、卷曲），常用于制作 VDM 笔刷或导出给其他软件。
+
+== Tool:Display Properties:*
+# 显示属性（Display Properties）
+控制当前子工具的显示方式：平滑显示、双面显示、法线翻转、BPR 渲染时是否透明/投影等。
+
+== Tool:Display Properties:DSmooth
+# 显示平滑（DSmooth）
+只在显示上平滑网格，不改变真实形状。
+
+== Tool:Display Properties:Double
+# 双面显示（Double）
+显示多边形的背面。单面网格（如面片）背面看不到时打开。
+
+== Tool:Display Properties:Flip
+# 翻转（Flip）
+翻转法线方向。模型看起来“里外反了”（发黑、光照反常）时使用。
+
+== Tool:Display Properties:Polygons Draw Size
+# 网格线显示大小
+调整 Shift+F 显示网格线时线框的粗细。
+
+== Tool:Display Properties:BPR Transparent Shading; Tool:Display Properties:BPR Visibility; Tool:Display Properties:BPR Shadows; Tool:Display Properties:BPR Material Blend; Tool:Display Properties:BPR Smooth Normals
+# BPR 显示选项
+设置这个子工具在 BPR 渲染时是否透明、是否可见、是否投射阴影、材质混合和平滑法线。
+
+== Tool:Unified Skin:*
+# 统一蒙皮（Unified Skin）
+把模型（常用于 ZSphere 或多块网格）生成一个统一的、面数均匀的新网格。Resolution 控制精度，Smooth 平滑。
+
+== Tool:Initialize:*
+# 初始化（Initialize）
+把当前子工具替换成一个基础形状：QCube 立方体、QSphere 球体、QGrid 平面、QCyl 圆柱，并可设置分辨率（X/Y/Z Res）。硬表面建模（ZModeler）起步常用。
+! 会替换当前子工具的网格。
+
+== Tool:Adaptive Skin:*; Tool:AdaptiveSkin:*
+# 自适应蒙皮（Adaptive Skin，ZSphere）
+把 ZSphere 骨架生成网格。Density 控制细分，Preview（快捷键 A）预览，Make Adaptive Skin 生成可雕刻的网格。
+
+== Tool:Rigging:*
+# 绑定（Rigging）
+用 ZSphere 骨架绑定网格，再通过移动 ZSphere 摆姿势。现在更常用 Transpose Master 插件或 Gizmo 摆姿势。
+
+== Tool:Topology:*
+# 拓扑（Topology）
+用 ZSphere 在模型表面手工绘制新拓扑（重拓扑）。
+
+== Tool:Projection:*
+# 投射（Projection，ZSphere）
+在 ZSphere 拓扑生成网格时把原模型的形状投射过来。

@@ -1,0 +1,384 @@
+// ZBrush 学习指南 知识库：渲染（Render）、首选项（Preferences）、Z插件（ZPlugin）、Z脚本、宏、动力学、影片
+
+== Render:*
+# 渲染（Render）
+渲染出图。常用的是 BPR（最佳预览渲染）：带阴影、环境光遮蔽（AO）、次表面散射，速度快，出作品图首选。
+- 出图流程：设好文档尺寸 → 调视角和材质 → Shift+R 渲染 BPR → 「文档 › 导出」保存图片。
+- BPR 渲染的结果只在画布上，旋转模型后会消失。
+
+== Render:Render
+# 渲染（Render）
+按当前选择的渲染模式（Best / Preview / Fast / Flat）渲染画布。
+> Ctrl+Shift+R
+
+== Render:Cursor
+# 光标渲染（Cursor）
+只渲染鼠标所在的局部区域，快速预览。
+> Ctrl+R
+
+== Render:Best; Render:Preview; Render:Fast; Render:Flat
+# 渲染模式
+- Best：最高质量（慢，旧版渲染器，一般用 BPR 代替）。
+- Preview：日常显示的预览模式。
+- Fast：快速无材质着色，看形体很清楚，模型很卡时可以切过来。
+- Flat：平面无光照（只显示颜色）。
+
+== Render:BPR RenderPass:Render Best Preview; Render:BPR RenderPass:*
+# BPR 渲染（Render Best Preview）
+用 BPR 渲染当前画布：阴影、AO、SSS、景深、滤镜都可用。渲染完成后可以在 BPR RenderPass 里看到各个分层（颜色、深度、阴影、AO、遮罩），单独导出用于 PS 合成。
+- SPix 超采样抗锯齿（3 以上边缘更干净）。
+> Shift+R
+
+== Render:BPR RenderPass:SPix
+# 子像素（SPix）
+BPR 抗锯齿质量。越高边缘越平滑，渲染越慢。出最终图时设 3~5。
+
+== Render:BPR Shadow:*
+# BPR 阴影
+阴影强度（FStrength 前景 / GStrength 地面）、分辨率、角度（柔和度）、光线数、模糊等。Angle 大一点阴影更柔和真实。
+
+== Render:BPR AO:*
+# BPR 环境光遮蔽（AO）
+让缝隙、凹陷处变暗，增加立体感。参数含义类似 BPR 阴影。
+
+== Render:BPR SSS:*
+# BPR 次表面散射（SSS）
+模拟皮肤、蜡、玉等半透明材质的透光效果（材质需要支持 SSS）。
+
+== Render:BPR Transparency:*
+# BPR 透明
+透明子工具的渲染方式：强度、法线因子、按颜色透明、折射。
+
+== Render:BPR Filters:*
+# BPR 滤镜
+渲染后的后期滤镜（色彩调整、景深、轮廓线、暗角、颗粒等），最多叠 8 层。
+
+== Render:Render Properties:*
+# 渲染属性
+渲染时启用哪些效果：阴影、AO、SSS、景深、雾、透明、Fibers 等。
+
+== Render:Render Properties:Transparent
+# 透明（Transparent）
+允许透明材质/子工具在渲染中透明显示。
+
+== Render:Render Properties:Details
+# 细节（Details）
+渲染时显示 NoiseMaker 表面噪波等细节。
+
+== Render:ANTIALIASING:*
+# 抗锯齿
+旧版 Best 渲染的抗锯齿设置。
+
+== Render:Adjustments:*
+# 调整（Adjustments）
+渲染结果的色阶、对比度、亮度、伽马调整。
+
+== Render:ENVIRONMENT:*
+# 环境（Environment）
+渲染时反射的环境：无、颜色、纹理或场景。
+
+== Render:FOG:*; Render:DEPTH CUE:*
+# 雾 / 景深提示
+给渲染加上随距离变化的雾效或模糊。
+
+== Render:PREVIEW SHADOWS :*; Render:PREVIEW AO :*; Render:PREVIEW WAX :*; Render:FAST RENDER :*
+# 预览阴影 / AO / 蜡质
+日常预览显示时的实时阴影、AO 和蜡质效果。打开 PREVIEW AO 能让雕刻时更容易看清形体。
+
+== Render:External Renderer:*
+# 外部渲染器（KeyShot）
+把场景发送到 KeyShot 渲染（需要安装 KeyShot 和 ZBrush 桥接）。
+
+== Render:Render Booleans:*
+# 渲染布尔（Live Boolean）
+开启 Live Boolean 后，可以实时看到子工具之间的布尔运算结果（加、减、交），不改变原网格；用「子工具 › 生成布尔网格」得到真实网格。
+- Show Coplanar / Show Issues 帮你找出共面和有问题的区域。
+
+== Render:Render Booleans:Live Boolean
+# 实时布尔（Live Boolean）
+开关实时布尔预览。开启后子工具列表上会出现加、减、交、启动等布尔图标。
+
+== Render:Load; Render:Save; Render:Lightbox; Render:Load From Project; Render:Freeze
+# 渲染预设
+载入 / 保存渲染设置预设。
+
+== Preferences:*
+# 首选项（Preferences）
+ZBrush 的全局设置：界面、快捷键、内存、撤销、性能、导入导出、语言等。
+- 改完想保留：Preferences › Config › Store Config（Ctrl+Shift+I）。
+- 界面改乱了：Config › Restore Standard UI。
+
+== Preferences:Config:*
+# 配置（Config）
+保存/恢复界面布局和配置。
+
+== Preferences:Config:Store Config
+# 存储配置（Store Config）
+把当前所有首选项、界面设置保存为启动配置，下次启动生效。
+> Ctrl+Shift+I
+
+== Preferences:Config:Save Ui; Preferences:Config:Load Ui
+# 保存 / 载入界面
+把当前界面布局保存成文件或载入。
+> Ctrl+Shift+Alt+I（保存界面）
+
+== Preferences:Config:Restore Standard UI; Preferences:Config:Restore Custom UI
+# 恢复界面
+恢复为标准界面或你自定义的界面。
+
+== Preferences:Hotkeys:*
+# 快捷键（Hotkeys）
+管理快捷键。给任意按钮设快捷键：按住 Ctrl+Alt 点击按钮，然后按想要的键（按 Esc 取消）。
+! 设完一定要点 Store，否则重启后丢失。
+
+== Preferences:Hotkeys:Store
+# 存储快捷键（Store）
+把当前所有快捷键保存为启动快捷键。
+
+== Preferences:Hotkeys:Restore
+# 恢复快捷键（Restore）
+恢复默认快捷键（会清掉你自定义的快捷键）。
+
+== Preferences:Hotkeys:Save; Preferences:Hotkeys:Load
+# 保存 / 载入快捷键文件
+把快捷键导出为文件，或从文件载入（换电脑时有用）。
+
+== Preferences:Interface:*
+# 界面（Interface）
+界面相关：按钮大小、字体、托盘、浮动菜单、自动折叠、颜色等。
+
+== Preferences:Interface:Float Menu
+# 浮动菜单（Float Menu）
+> Tab：隐藏/显示浮动面板
+
+== Preferences:Custom UI:*
+# 自定义界面（Custom UI）
+开启 Enable Customize 后，可以按住 Ctrl+Alt 把任何按钮拖到托盘或自定义菜单里，打造自己的界面。
+
+== Preferences:Undo History:*
+# 撤销历史
+撤销步数上限、撤销历史条显示等。步数越多越占内存/磁盘。
+
+== Preferences:Mem:*; Preferences:Performance:*
+# 内存 / 性能
+最大多边形数、内存压缩、多线程设置。卡顿时可以检查这里。
+
+== Preferences:QuickSave:*
+# 快速保存（QuickSave）
+定时自动保存设置。自动保存的文件在 ZBrush 数据目录的 QuickSave 文件夹里，崩溃后可以从那里找回。
+- 可以调整保存间隔和保留数量。
+
+== Preferences:Edit:*
+# 编辑设置
+撤销、拖动、旋转、遮罩等编辑操作的细节设置。
+
+== Preferences:Draw:*
+# 绘制设置
+笔刷显示、动态笔刷大小等。
+
+== Preferences:Tablet:*
+# 数位板（Tablet）
+数位板压感设置。压感不灵时可以试着切换 Use WinTab / Windows Ink 相关选项。
+
+== Preferences:ImportExport:*
+# 导入导出
+导入导出时的缩放、坐标轴翻转、是否焊接、是否导出 UV、多边形组等。和其他软件交换模型时尺寸、方向不对，多半要在这里调整。
+
+== Preferences:Transpose:*; Preferences:Transpose Units:*; Preferences:Gizmo 3D:*
+# Transpose / Gizmo 设置
+动作线和 Gizmo 的显示大小、单位、是否显示测量等。
+
+== Preferences:Geometry:*
+# 几何体设置
+DynaMesh、网格封闭孔洞等几何操作的默认选项。
+
+== Preferences:LightBox:*
+# 灯箱设置
+灯箱打开方式、显示位置、启动时是否自动打开。
+
+== Preferences:LightBox:LightBox
+# 灯箱开关
+> , （逗号）
+
+== Preferences:Language:*
+# 语言（Language）
+切换界面语言（中文、英文等）。ZBrush 内部的按钮路径始终是英文，本插件按英文路径识别功能，所以中英文界面都可以用。
+
+== Preferences:Magnify Glass:*
+# 放大镜（Magnify Glass）
+在鼠标附近显示放大镜，方便查看细节。
+> Shift+M
+
+== Preferences:Spotlight:*
+# Spotlight 设置
+Spotlight 的显示和操作设置。
+
+== Preferences:Picker:*; Preferences:Thumbnail:*; Preferences:Utilities:*; Preferences:Quick Info:*; Preferences:Marker:*; Preferences:ZScript:*; Preferences:Misc:*; Preferences:ZSphere:*; Preferences:Boolean:*; Preferences:ScreenSaver:*; Preferences:CamView:*; Preferences:Analysis:*; Preferences:3DMouse:*; Preferences:Startup:*; Preferences:GoZ:*; Preferences:IColors:*; Preferences:Decimation Master:*
+# 其他首选项
+这一组是不常改动的设置（缩略图、实用工具、快速信息、ZSphere、布尔、屏保、视角盒、3D 鼠标、启动、GoZ、界面颜色等）。按住 Ctrl 悬停可以看到每项的原生说明。
+
+== Zplugin:*
+# Z插件（ZPlugin）
+ZBrush 自带和第三方插件都在这里。常用的有 Decimation Master（减面）、UV Master（自动 UV）、Transpose Master（整体摆姿势）、Multi Map Exporter（批量导出贴图）、3D Print Hub（3D 打印导出）、SubTool Master（子工具批处理）、Scale Master（尺寸）、Text 3D（三维文字）等。
+
+== Zplugin:Decimation Master:*
+# Decimation Master（减面大师）
+在尽量保持外形和细节的前提下大幅减少面数（三角面）。用于 3D 打印、导出给渲染/游戏引擎、展示模型。
+- 步骤：1 先 Pre-process Current（预处理，只需一次）→ 2 设置百分比或目标面数 → 3 Decimate Current。
+- Keep UVs 保留 UV，Use and Keep Polypaint 保留颜色并在颜色变化处保留更多面。
+! 结果是三角面，不适合再细分雕刻；先复制一份再减。
+
+== Zplugin:UV Master:*
+# UV Master（UV 大师）
+一键自动展 UV，结果通常比 GUVTiles 好得多、可读性强。
+- Unwrap 展当前子工具；Symmetry 对称展开；Polygroups 按组切缝。
+- Enable Control Painting 后可以画 Protect（保护，不放缝）和 Attract（吸引，在这里放缝）区域控制接缝位置。
+- Work On Clone：在低面数副本上展 UV，再 Copy UVs / Paste UVs 回原模型（高面数时更快）。
+
+== Zplugin:Transpose Master:*
+# Transpose Master（整体摆姿势）
+把所有子工具合并成一个低模临时工具，方便一次给整个角色摆姿势，然后再把姿势传回所有子工具。
+- TPoseMesh：生成合并的低模；摆好姿势后点 TPose|SubT 传回原模型。
+- 在 TPoseMesh 和 TPose|SubT 之间不要改变子工具的数量和顺序。
+
+== Zplugin:Multi Map Exporter:*
+# Multi Map Exporter（多重贴图导出）
+一次为一个或多个子工具导出置换、法线、颜色、AO、Cavity 等贴图，还能同时导出网格。比在各个子面板分别烘焙方便很多。
+
+== Zplugin:3D Print Hub:*
+# 3D Print Hub（3D 打印中心）
+设定模型的真实打印尺寸（毫米/英寸）并导出 STL、OBJ、VRML 等格式，可选择导出全部子工具。
+- 先点 Update Size Ratios，再修改 X/Y/Z 尺寸，导出时尺寸就是你设定的真实尺寸。
+
+== Zplugin:SubTool Master:*
+# SubTool Master（子工具大师）
+子工具批量操作：一次追加多个工具、批量导出、批量镜像、批量填充材质、批量切换细分级别等。
+
+== Zplugin:Scale Master:*
+# Scale Master（尺寸大师）
+设置场景单位并精确调整子工具的真实尺寸，导出时按单位缩放。3D 打印和与其他软件对齐尺寸时用。
+
+== Zplugin:Text3D:*
+# Text 3D（三维文字）
+输入文字或载入 SVG，生成可调挤出厚度和倒角的三维文字/图形网格。做 Logo、底座铭牌很方便。
+
+== Zplugin:FBX ExportImport:*
+# FBX 导出/导入
+以 FBX 格式导出所选/可见/全部子工具（可带形变图层为 blendshape），或导入 FBX。
+
+== Zplugin:USD Format:*
+# USD 格式
+以 USD 格式导出/导入。
+
+== Zplugin:Intersection Masker:*
+# 交叉遮罩（Intersection Masker）
+自动遮罩当前子工具与其他子工具相交的区域。检查穿插、做接缝细节时使用。
+
+== Zplugin:PolyGroupIt:*
+# PolyGroupIt
+用更直观的方式给模型分组：点击放置“种子点”，自动沿形体划分多边形组；也可以按颜色分组。
+
+== Zplugin:Projection Master:*
+# Projection Master
+旧版的 2.5D 投影绘制插件（已较少使用）。
+
+== Zplugin:QuickSketch:*
+# QuickSketch
+在画布上快速画 2D 草图。
+
+== Zplugin:Ambient Occlusion:*
+# 环境光遮蔽（插件）
+计算模型的 AO 并写进多边形绘制颜色。
+
+== Zplugin:Maya Blend Shapes:*
+# Maya Blend Shapes
+把 3D 图层导出为 Maya 的 BlendShape。
+
+== Zplugin:ZBrush To Photoshop:*
+# ZBrush To Photoshop
+把 BPR 渲染的各个通道一键送到 Photoshop 分层合成。
+
+== Zplugin:ZColor:*
+# ZColor
+增强的颜色选择器面板。
+
+== Zplugin:Misc Utilities:*
+# 杂项工具
+一些小工具：快速切换笔刷、交互式灯光、查看日志、吸附角度等。
+
+== Zplugin:BevelPro:*
+# BevelPro
+专门的倒角插件，可以对网格边缘做精细的倒角，配合布尔使用。
+
+== Zplugin:ZBridge:*
+# ZBridge
+与外部程序交换数据的桥接插件。
+
+== Zplugin:Deactivation:*; Zplugin:License Roaming:*
+# 许可证
+停用许可证、漫游许可证（离线使用）。
+
+== Zscript:*
+# Z脚本（ZScript）
+加载、运行 ZScript 脚本和插件，录制操作。安装 .txt 格式的插件时，需要在这里 Load 一次编译。
+
+== Zscript:Load
+# 加载脚本（Load）
+加载并运行 .txt 或 .zsc 脚本。.txt 会被编译成 .zsc。
+> Ctrl+Shift+L
+
+== Zscript:Reload
+# 重新加载（Reload）
+重新加载上次加载的脚本。
+> Ctrl+U
+
+== Zscript:Hide Zscript
+# 隐藏 ZScript 窗口
+> H
+
+== Zscript:Record; Zscript:End Rec; Zscript:Rec
+# 录制
+录制你的操作生成 ZScript。
+
+== Macro:*
+# 宏（Macro）
+录制一系列操作成为按钮，以后一键重复。点 New Macro 开始录，End Macro 结束并保存。宏文件在 ZStartup/Macros 目录。
+
+== Macro:Macros:*
+# 宏列表
+你录制或安装的宏按钮。
+
+== Dynamics:*
+# 动力学（Dynamics）
+（2022+）简单的布料、软体模拟：用重力、膨胀、碰撞让模型自然下垂、褶皱。常配合 Cloth 系列笔刷使用。
+- Run Simulation 运行模拟；Strength 强度；Floor Collision 地面碰撞；Self Collision 自碰撞。
+- 只作用于未遮罩区域，可以先遮罩固定的地方（如衣服的肩部）。
+
+== Dynamics:Run Simulation
+# 运行模拟（Run Simulation）
+按当前设置运行动力学模拟，再点一次停止。
+
+== Dynamics:Gravity; Dynamics:Gravity Strength; Dynamics:Set Direction
+# 重力
+是否施加重力、强度和方向（Set Direction 按当前视角设置方向）。
+
+== Dynamics:Inflate; Dynamics:I Amount; Dynamics:Deflate; Dynamics:D Amount; Dynamics:Contract; Dynamics:C Amount; Dynamics:Expand; Dynamics:E Amount
+# 膨胀 / 收缩
+模拟时让表面膨胀、收缩，用来模拟充气、布料收紧等。
+
+== Dynamics:Self Collision; Dynamics:Floor Collision; Dynamics:CollisionVolume
+# 碰撞
+自碰撞防止布料穿透自己；地面碰撞让模型落在地面上；CollisionVolume 用其他子工具作为碰撞体。
+
+== Movie:*
+# 影片（Movie）
+录制 ZBrush 操作视频或做转台动画（Turntable），可以加标题图、水印。
+- Turntable 一键生成模型旋转一周的视频。
+
+== Movie:TimeLine:*; Movie:TimeLine Tracks:*
+# 时间线（TimeLine）
+关键帧动画：在时间线上记录相机、子工具位置、形变图层等，做简单的展示动画。
+
+== |Help:*; |Help:Help:*
+# 帮助
+打开在线文档、新功能介绍、ZBrushCentral 社区等。

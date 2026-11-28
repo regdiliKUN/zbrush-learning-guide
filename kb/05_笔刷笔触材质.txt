@@ -1,0 +1,507 @@
+// ZBrush 学习指南 知识库：笔刷（Brush）、笔触（Stroke）、Alpha、纹理（Texture）、颜色（Color）、材质（Material）、灯光（Light）
+
+== Brush:*
+# 笔刷（Brush）
+选择笔刷并调整笔刷的高级行为：深度、采样方式、自动遮罩、曲线、笔压等。左侧大图标点开可以选笔刷。
+- 选笔刷最快的方法：按 B，再按笔刷名的首字母（例如 B → C → B 是 ClayBuildup）。
+- 按住 Shift 临时切到平滑笔刷，按住 Ctrl 临时切到遮罩笔刷，按住 Ctrl+Shift 临时切到选择（隐藏）笔刷。
+- 改乱了某个笔刷：「重置当前笔刷」。
+
+== Brush:Load Brush
+# 载入笔刷（Load Brush）
+载入 .ZBP 笔刷文件（网上下载的笔刷）。也可以把 .ZBP 放进 ZBrush 安装目录的 ZBrushes 文件夹，或 ZStartup/BrushPresets（启动时自动载入）。
+
+== Brush:Save As
+# 笔刷另存为（Save As）
+把当前笔刷连同其设置（Alpha、笔触、曲线等）保存为 .ZBP 文件。自己调好的笔刷一定要存，否则重启后丢失。
+
+== Brush:Clone
+# 克隆笔刷（Clone）
+复制当前笔刷，得到一个可以随意修改的副本。
+
+== Brush:From Mesh; Brush:To Mesh
+# 从网格 / 到网格
+From Mesh：把当前子工具做成一个 InsertMesh 笔刷；To Mesh：把笔刷里的网格取出来。
+
+== Brush:Reset Current Brush
+# 重置当前笔刷
+把当前笔刷恢复到默认设置。
+
+== Brush:Reset All Brushes
+# 重置所有笔刷
+把所有笔刷恢复默认设置。
+
+== Brush:SelectIcon
+# 选择图标
+为笔刷设置一张图标图片。
+
+== Brush:Lightbox
+# 灯箱 › 笔刷
+在灯箱里浏览全部笔刷（包括 ZBrush 自带的大量笔刷文件夹）。
+
+== Brush:Standard
+# Standard 标准笔刷
+最基础的雕刻笔刷，沿法线方向推出或推入（按 Alt）。用来画肌肉、褶皱的起形等。
+
+== Brush:ClayBuildup
+# ClayBuildup 粘土堆积
+像一层层堆黏土一样堆积体积，笔触边缘带有方形 Alpha 的质感。起大形、堆肌肉的首选。
+- 配合 Shift 平滑，可以快速“堆 → 抹 → 堆”。
+
+== Brush:Clay
+# Clay 粘土
+类似 ClayBuildup，但更柔和，会填平凹陷。
+
+== Brush:DamStandard
+# DamStandard
+画锐利的凹槽线（例如皱纹、刀刻线、分缝）。按 Alt 变成凸起的脊线。
+
+== Brush:Move
+# Move 移动
+在屏幕方向拖动表面的一大片，调整大形和比例时最常用（不是 Gizmo 的整体移动）。
+- 笔刷越大影响范围越大；Move Elastic、Move Topological 是它的变体。
+
+== Brush:Move Topological
+# Move Topological 拓扑移动
+只移动“网格上连通”的部分，不会把挨得很近但不相连的面（比如上下嘴唇、手指）一起拉动。
+
+== Brush:Flatten
+# Flatten 压平
+把表面压成平面，制作平整的切面。
+
+== Brush:Planar
+# Planar 平面
+按笔刷开始时的平面切平表面，适合硬表面的平整面。
+
+== Brush:hPolish
+# hPolish 硬抛光
+把表面抛光成平面并保持锐利边缘，硬表面整理用。
+
+== Brush:TrimDynamic
+# TrimDynamic 动态修剪
+把表面“削平”，同时保持一定的弧度，适合雕刻风格化的平面块面。
+
+== Brush:TrimAdaptive
+# TrimAdaptive 自适应修剪
+按表面方向自适应地削平。
+
+== Brush:BevelArc; Brush:BevelFlat
+# 倒角笔刷（Bevel）
+（2022+）沿拖拽线给边缘做圆弧倒角（Arc）或平面倒角（Flat）。
+
+== Brush:KnifeCurve
+# KnifeCurve 曲线切刀
+画一条曲线，沿曲线把网格切开（切掉一侧或分组），硬表面裁切用。
+
+== Brush:MaskPen
+# MaskPen 遮罩笔
+按住 Ctrl 时使用的遮罩笔刷：在模型上涂抹遮罩。
+
+== Brush:SelectRect; Brush:SelectLasso
+# 选择框 / 套索
+按住 Ctrl+Shift 时使用：框选或套选区域来控制显示/隐藏。按 Alt 变成隐藏框选区域。
+
+== Brush:Transpose
+# Transpose
+动作线工具（W/E/R 在关闭 Gizmo 时使用的）。
+
+== Brush:ZModeler
+# ZModeler 多边形建模
+多边形建模笔刷：鼠标悬停在点、边、面上按空格，选择挤出、插入边循环、倒角、桥接等操作。硬表面低模建模用。
+- 必须在没有细分级别的网格上使用；常配合 QCube / QSphere 起步。
+
+== Brush:Modifiers:*
+# 笔刷修饰（Modifiers）
+笔刷的附加参数，不同笔刷含义不同（如 InsertMesh 的多网格选择、Curve 笔刷的分辨率、Trails 等）。
+
+== Brush:Modifiers:MeshInsert Preview
+# 插入网格预览
+预览 InsertMesh 笔刷将要插入的网格。
+> M
+
+== Brush:Modifiers:Brush Modifier
+# 笔刷修饰值
+部分笔刷的特殊参数（例如 Pinch 力度、Inflate 方式等），具体含义看笔刷。
+
+== Brush:Depth:*
+# 深度（Depth）
+笔刷作用的深度设置：Imbed 嵌入深度、Gravity 重力方向、Depth Mask 只影响一定深度的表面等。
+- Imbed：数值越大笔刷越“嵌入”表面，刻的线越深；负值让笔刷浮在表面上。
+
+== Brush:Depth:Imbed
+# 嵌入（Imbed）
+笔刷相对表面的嵌入深度。DamStandard 等刻线笔刷调大能刻得更深。
+
+== Brush:Depth:Gravity Strength; Brush:Depth:Gravity Direction
+# 重力
+每一笔附带向某方向的下垂效果，做布料下垂、液体等。
+
+== Brush:Samples:*
+# 采样（Samples）
+笔刷如何计算作用平面：
+- OnSurface：笔刷只在表面上移动，不会穿透到背面（雕薄片很有用）。
+- Ortho：法线采样按屏幕方向。
+- Samples Radius / Buildup：影响笔刷平面的稳定性。
+
+== Brush:Samples:OnSurface
+# 贴表面（OnSurface）
+让笔刷保持在网格表面，雕薄片（耳朵、布料）时防止推穿到另一面。
+
+== Brush:Auto Masking:*
+# 自动遮罩（Auto Masking）
+雕刻时自动保护一些区域，不需要手动画遮罩：
+- BackfaceMask：保护背面（雕薄片时防止另一面被影响）。
+- Mask By Polygroups：只影响笔刷起点所在的组（100 为完全限制），配合多边形组非常好用。
+- Topological：只影响拓扑上连通的部分。
+- CavityMask：保护凹陷处。
+
+== Brush:Auto Masking:Mask By Polygroups
+# 按组自动遮罩（Mask By Polygroups）
+设为 100 时，笔刷只影响起笔所在的那个多边形组。雕刻嘴唇、衣服边缘、多部件拼接处时防止影响相邻部分。
+
+== Brush:Auto Masking:BackfaceMask
+# 背面遮罩（BackfaceMask）
+防止笔刷影响朝向背面的面。雕刻薄片或很接近的两层面时打开。
+
+== Brush:Auto Masking:Topological; Brush:Auto Masking:Range; Brush:Auto Masking:Smooth
+# 拓扑遮罩（Topological）
+只影响沿网格连通、在一定范围内的部分（Range 控制范围）。
+
+== Brush:Auto Masking:CavityMask; Brush:Auto Masking:CavityMaskInt; Brush:Auto Masking:CavityMaskCurve
+# 凹陷遮罩（CavityMask）
+按凹凸自动遮罩：只在凸起处（或凹处，强度设负）起作用。上色时给凸起画高光、给凹处画暗色很方便。
+
+== Brush:Auto Masking:ColorMask; Brush:Auto Masking:ColorMaskInt; Brush:Auto Masking:ColorMaskCurve
+# 颜色遮罩（ColorMask）
+按多边形绘制颜色自动遮罩。
+
+== Brush:Curve:*
+# 衰减曲线（Curve）
+笔刷从中心到边缘的力度衰减曲线。点 Edit Curve 编辑曲线，决定笔触是尖锐、平顶还是柔和。
+
+== Brush:Curve:Edit Curve
+# 编辑曲线
+打开衰减曲线编辑器。左边是笔刷中心，右边是边缘。
+
+== Brush:Smooth Brush Modifiers:*
+# 平滑笔刷设置
+按 Shift 平滑时的行为（权重平滑、收敛等）。Weighted Smooth Mode 可以在不同平滑算法之间切换，有些对低模更友好。
+
+== Brush:Tablet Pressure:*
+# 笔压（Tablet Pressure）
+数位板压力影响哪些参数：大小、强度、RGB 强度等。可编辑曲线让笔压更敏感或更迟钝。
+
+== Brush:Create:*
+# 创建（Create）
+把网格做成 InsertMesh、InsertMultiMesh、NanoMesh、MultiAlpha 笔刷，以及编辑多网格笔刷的内容。
+
+== Brush:Create:Create InsertMesh
+# 创建插入网格笔刷（Create InsertMesh）
+把当前子工具做成 InsertMesh 笔刷，之后可以在模型表面拖动插入它（如螺丝、眼球、配件）。
+
+== Brush:Create:Create InsertMultiMesh
+# 创建多网格插入笔刷
+把所有可见子工具做成一个 InsertMultiMesh 笔刷，使用时按 M 选择插哪一个。
+
+== Brush:Alpha and Texture:*
+# Alpha 与纹理
+笔刷使用 Alpha 时的平铺、对齐路径、光圈等选项。
+
+== Brush:Orientation:*; Brush:Twist:*
+# 方向 / 扭转
+控制笔刷 Alpha 的旋转（SpinRate 随笔划旋转）以及扭转笔刷的参数。
+
+== Brush:Elasticity:*
+# 弹性（Elasticity）
+Move Elastic 等笔刷的弹性模拟设置，拉动时尽量保持体积和表面。
+
+== Brush:FiberMesh:*
+# 纤维梳理（FiberMesh）
+Groom 系列笔刷梳理 FiberMesh 时的参数：保持长度、传播、碰撞等。
+
+== Brush:Clip Brush Modifiers:*
+# 裁切笔刷选项
+Clip 类笔刷的参数：BRadius 笔刷半径、PolyGroup 裁切后分组、Unclip 取消裁切。
+
+== Brush:Clip Brush Modifiers:Unclip
+# 取消裁切（Unclip）
+Clip 笔刷改为“推出”而不是裁切。
+> 4
+
+== Brush:Surface:*
+# 笔刷表面噪波
+给笔刷加上 NoiseMaker 噪波，让笔划带纹理。
+
+== Brush:SculptrisPro:*
+# Sculptris Pro
+动态拓扑雕刻：笔刷经过的地方自动加三角面，不用担心面数不够。适合概念设计、刻细长的结构。
+- 开启方式：Stroke 面板或顶部的 SculptrisPro 按钮。
+- 要求网格没有细分级别，结果是三角面，后续可 ZRemesher 整理。
+
+== Brush:MaskMesh Modifiers:*
+# 遮罩网格选项
+MaskMesh 系列笔刷的选项：分辨率、平滑、倒角。
+
+== Stroke:*
+# 笔触（Stroke）
+控制笔划方式（自由手绘 FreeHand、拖拽矩形 DragRect、点 Dots、喷 Spray、拖点 DragDot）、LazyMouse 防抖、曲线模式（Curve）、笔划重放等。
+- 左侧第二个大图标就是笔触类型。
+
+== Stroke:LazyMouse
+# 防抖（LazyMouse）
+开启后笔刷会落后于鼠标一段距离，画出平滑稳定的线条。画刻线、褶皱、细长结构时非常有用。
+- LazyRadius 越大越平滑；LazyStep 控制采样间距。
+> L
+
+== Stroke:LazyRadius; Stroke:LazyStep; Stroke:LazySmooth; Stroke:LazySnap
+# 防抖参数
+LazyRadius 防抖半径（越大越稳）；LazyStep 点间距；LazySmooth 平滑；LazySnap 起笔吸附。
+
+== Stroke:Backtrack; Stroke:Plane; Stroke:Line; Stroke:Spline; Stroke:Path; Stroke:SnapToTrack; Stroke:Track Curvature
+# 回溯（Backtrack）
+沿已画的路径来回刷，或沿直线（Line）、样条（Spline）、路径（Path）刷，适合精确刻线。
+
+== Stroke:Curve Mode; Stroke:AsLine; Stroke:CurveStep; Stroke:Intensity; Stroke:Size; Stroke:Curve Falloff; Stroke:Curve Snap Distance; Stroke:Curve Projection Range; Stroke:Curve Smoothness; Stroke:Bend Start; Stroke:Bend End; Stroke:Snap; Stroke:Delete; Stroke:Lock Start; Stroke:Lock End; Stroke:CurveEdit Radius; Stroke:CurveEdit FocalShift; Stroke:Elastic; Stroke:Liquid
+# 曲线模式（Curve Mode）
+笔刷变成“画曲线”：先画出一条曲线，再沿曲线生成笔划，可以反复编辑曲线点。Curve 类笔刷（CurveTube、CurveStrapSnap、IMM 曲线等）就是基于它。
+- CurveStep 笔划间距；Size 让曲线两端变细；Lock Start/End 锁定端点；Snap 吸附到表面。
+
+== Stroke:Frame Mesh; Stroke:Border; Stroke:Polygroups; Stroke:Creased edges
+# 框架网格（Frame Mesh）
+沿网格的开放边界、多边形组边界或折边自动生成曲线，配合 Curve 类笔刷可以一键给边缘加管子、缝线等。
+
+== Stroke:ReplayLast
+# 重放上一笔（ReplayLast）
+在同一位置再画一次上一笔，叠加效果。
+> 1
+
+== Stroke:ReplayLastRel
+# 相对重放（ReplayLastRel）
+在当前鼠标位置重放上一笔。
+> Shift+1
+
+== Stroke:Snapshot
+# 笔划快照
+> 5
+
+== Stroke:Smooth
+# 笔划平滑
+> 6
+
+== Stroke:Interpolate
+# 插值
+> 8
+
+== Stroke:Inventory:*; Stroke:Inventory:ReplayAll; Stroke:Inventory:Record; Stroke:Inventory:ReplayAllRel
+# 笔划记录（Inventory）
+记录一组笔划并重放（ReplayAll，快捷键 2；Record，快捷键 3）。
+
+== Stroke:SculptrisPro
+# Sculptris Pro 开关
+开启动态拓扑雕刻：笔刷经过处自动细化三角面。
+> \
+
+== Stroke:Adaptive Size; Stroke:Combined; Stroke:SubDivide Size; Stroke:UnDivide Ratio
+# Sculptris Pro 参数
+控制动态拓扑的细分大小：Adaptive Size 让细分大小随笔刷大小变化；SubDivide Size 细分精度；UnDivide Ratio 平滑时减面的比例。
+
+== Stroke:Placement; Stroke:Scale; Stroke:Color; Stroke:Directional; Stroke:Flow; Stroke:M Repeat; Stroke:S Repeat; Stroke:Roll; Stroke:Roll Dist; Stroke:Square; Stroke:Center
+# 喷枪参数（Spray / DragDot）
+Spray 笔触的随机放置、缩放、颜色变化、流量、重复次数；Roll 让 Alpha 沿笔划滚动排列（做拉链、缝线）。
+
+== Stroke:Stroke Jitter; Stroke:Brush Imperfection; Stroke:Smoothness; Stroke:AdjustLast; Stroke:Strokes Count; Stroke:No Back&Forth
+# 笔划细节
+笔划抖动、笔刷瑕疵感、平滑度，以及调整上一笔（AdjustLast）。
+
+== Stroke:Spacing; Stroke:Mouse Avg; Stroke:SubSteps; Stroke:Repel Strength; Stroke:Repel Falloff; Stroke:Position Projection; Stroke:Direction Projection
+# 间距与平均
+笔划点的间距、鼠标位置平均（防抖）等高级参数。
+
+== Stroke:Dots; Stroke:DragRect; Stroke:FreeHand; Stroke:Spray; Stroke:DragDot; Stroke:Rect
+# 笔触类型
+- Dots：连续点（默认自由画）。
+- FreeHand：自由手绘，更平滑。
+- DragRect：拖拽矩形，从起点拖出一个 Alpha 印章（拖出大小和方向）。
+- DragDot：拖动定位后印一个点，适合精确放置一个 Alpha。
+- Spray：随机喷洒，做毛孔、斑点。
+- Rect：矩形（遮罩框选等）。
+
+== Stroke:Curves Helper:*
+# 曲线助手（Curves Helper）
+插件：把 ZSphere 链转成曲线，或把曲线缩放到笔刷大小，辅助 Curve 笔刷。
+
+== Alpha:*
+# Alpha
+灰度图，决定笔刷的形状（印章、纹理、皮肤毛孔、布料纹等）。白色起作用，黑色不起作用。
+- 配合 DragRect 笔触可以印出 Alpha 图案；配合 Spray 可以撒纹理。
+- 「Alpha › 导入」可以导入自己的黑白图。
+
+== Alpha:Import; Alpha:Export
+# 导入 / 导出 Alpha
+导入图片作为 Alpha（灰度），或导出当前 Alpha。
+
+== Alpha:Flh; Alpha:Flv; Alpha:Rot; Alpha:Invr
+# 翻转 / 旋转 / 反相
+水平翻转、垂直翻转、旋转 90°、黑白反相（让凸起变凹陷）。
+
+== Alpha:From Mesh; Alpha:To Mesh
+# 从网格生成 Alpha / 转为网格
+From Mesh：把当前模型的深度做成 Alpha（做浮雕笔刷）；To Mesh：把 Alpha 转成浮雕网格（例如 Logo 做成 3D 字）。
+
+== Alpha:From Brush
+# 从笔刷生成 Alpha
+把当前笔刷的效果做成 Alpha。
+> G
+
+== Alpha:Modify:*
+# Alpha 修改
+调整 Alpha：模糊、噪波、无缝平铺（Seamless）、中间值（MidValue）、对比度等。
+- MidValue 决定哪一灰度既不凸也不凹（50 为中间灰），向量置换类 Alpha 需要正确设置。
+
+== Alpha:Transfer:*
+# Alpha 转换
+Make Tx 转为纹理，Make St 转为模板（Stencil），GrabDoc 从画布抓取深度做 Alpha。
+
+== Alpha:Make 3D:*
+# Alpha 转 3D
+把 Alpha 变成 3D 网格（MRes 分辨率、MDep 深度、MSm 平滑、DblS 双面）。
+
+== Alpha:Create:*
+# 创建 Alpha
+新建 Alpha 或从 NoiseMaker 噪波生成 Alpha。
+
+== Alpha:BasRelief:*
+# 浅浮雕 Alpha
+把模型做成浅浮雕效果的 Alpha。
+
+== Texture:*
+# 纹理（Texture）
+管理图片：导入导出图片、作为参考图、Spotlight 投影绘制、作为模型贴图等。
+- 在网格平面放参考图，或在 Spotlight 里投射绘制颜色，都先从这里导入图片。
+
+== Texture:Import; Texture:Export
+# 导入 / 导出图片
+导入图片到纹理列表，或把当前纹理（比如 Clone 出来的贴图）导出为文件。
+
+== Texture:Add To Spotlight; Texture:Turn On Spotlight; Texture:Load Spotlight; Texture:Save Spotlight
+# Spotlight 聚光灯
+把图片加到 Spotlight 浮动转盘上，可以在模型上投影绘制颜色或作为参考。按 Z 开关 Spotlight 编辑，Shift+Z 显示/隐藏。
+
+== Texture:CropAndFill
+# 裁剪并填充
+把纹理按画布尺寸裁剪并填充到画布上（常用于参考图铺满背景）。
+> Ctrl+Shift+F
+
+== Texture:Grab Shaded Doc; Texture:Grab Shaded Doc And Depth; Texture:Grab Unshaded Doc; Texture:Grab Unshaded Doc And Depth
+# 抓取画布
+把当前画布（含着色或不含）抓取为一张纹理（可含深度）。
+> Ctrl+Shift+G（抓取着色画布）
+
+== Texture:From Mesh; Texture:To Mesh
+# 网格贴图互转
+From Mesh：取出当前子工具的贴图；To Mesh：把当前纹理设为子工具贴图。
+> Ctrl+Shift+Y（From Mesh）
+
+== Texture:Image Plane:*
+# 图像平面（Image Plane）
+插件：在画布上加载参考图，并为前、后、左、右、上、下视图分别存储参考图，切换视图时自动切图。三视图建模神器。
+- Load Image 加载参考图；Model Opacity 让模型半透明对比参考。
+
+== Color:*
+# 颜色（Color）
+选择主色/副色、给整个模型填充颜色或材质。
+- FillObject：把当前颜色（和材质，取决于 Rgb/M 开关）填满整个子工具。
+
+== Color:FillObject
+# 填充物体（FillObject）
+用当前颜色（Rgb 开时）和/或材质（M 开时）填满整个子工具（未遮罩部分）。
+- 想清除颜色：选白色、关 M、开 Rgb，再 FillObject；或者把材质填回 Flat Color 等。
+
+== Color:SwitchColor
+# 交换颜色（SwitchColor）
+交换主色和副色。
+> V
+
+== Color:Clear; Color:FillLayer
+# 清除 / 填充层
+Clear 清空 2.5D 画布层（会把画布上的“快照图像”清掉）。FillLayer 用颜色填满画布层。
+> Ctrl+N（清除）
+
+== Color:Modifiers:*
+# 颜色选择器
+不同样式的颜色选择器：HSV、RGB 分量、迷你选择器等。
+
+== Color:Modifiers:Color Selector
+# 拾色器
+> C：拾取鼠标下的颜色
+
+== Material:*
+# 材质（Material）
+模型的显示材质。ZBrush 的 MatCap 材质只是“看起来”的效果，不影响模型本身；可以给子工具分别填材质（Color › FillObject 并开 M）。
+- 雕刻时常用 MatCap Gray、SkinShade4、BasicMaterial 等对比度清楚的材质看形体。
+- 材质只在 ZBrush 内有效，导出 OBJ 不会带材质。
+
+== Material:Load; Material:Save; Material:Save As Startup Material
+# 载入 / 保存材质
+载入 .ZMT 材质文件，保存当前材质，或设为启动时默认材质。
+
+== Material:Show Used
+# 显示已用材质
+只显示场景中用到的材质。
+
+== Material:CopyMat; Material:PasteMat
+# 复制 / 粘贴材质
+复制材质设置并粘贴到另一个材质槽，做材质修改时备份用。
+
+== Material:Lightbox
+# 灯箱 › 材质
+在灯箱中浏览更多材质。
+
+== Material:Matcap Maker:*
+# MatCap 制作
+从图片中的球体或画布采样，制作自己的 MatCap 材质。
+
+== Material:MODIFIERS:*
+# 材质修饰
+调整当前材质的着色参数（漫反射、高光、反射、菲涅尔等）。
+
+== Material:Mixer:*
+# 材质混合
+混合两种以上的着色器，做更复杂的材质。
+
+== Material:Environment:*; Material:Wax Modifiers:*
+# 材质环境 / 蜡质
+材质的阴影、AO 参与方式和蜡质（次表面）效果参数。
+
+== Light:*
+# 灯光（Light）
+控制场景灯光方向、强度、颜色和阴影。注意：MatCap 材质不受这里的灯光影响，标准材质（如 BasicMaterial）和 BPR 渲染才受影响。
+- 在预览球上点一下设置光源方向。
+
+== Light:Light Placement
+# 灯光位置
+在预览球上点击设置主光方向。
+
+== Light:Intensity; Light:Ambient; Light:Light Color; Light:Light Switch; Light:Distance
+# 灯光参数
+强度、环境光、灯光颜色、开关、距离。
+
+== Light:Lights Type:*
+# 灯光类型
+太阳光（Sun）、点光（Point）、聚光（Spot）、发光（Glow）、径向（Radial）。
+
+== Light:Lights Shadow:*; Light:Lights Properties:*
+# 灯光阴影
+阴影长度、强度、模糊、光线数等，用于 BPR 渲染。
+
+== Light:LightCap:*; Light:LightCap Adjustment:*; Light:LightCap Horizon:*
+# LightCap
+用多个小光源和 HDR 风格的光照来模拟环境光，影响标准材质的显示，也可以导出为 MatCap 风格。
+
+== Light:Background:*
+# 背景（Background）
+把 LightCap 或图片作为画布背景（类似 HDRI 环境），并控制旋转、曝光、模糊、是否反射。
+
+== Light:Environment Maps:*
+# 环境贴图
+材质的环境反射贴图设置。

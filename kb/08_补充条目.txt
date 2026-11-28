@@ -1,0 +1,426 @@
+// ZBrush 学习指南 知识库：补充条目（常用但容易看不懂的参数）
+
+== Tool:Geometry:ClayPolish
+# 黏土抛光（ClayPolish）
+对整个模型做抛光：把表面变得干净平整、边缘锐利，同时保持大形。风格化、硬表面草模定型时很好用。
+- Max / Min 是锐化和平滑的最大最小角度；Sharp / Soft 分别控制锐边和平滑的强度；RSharp / RSoft 是重复次数。
+- Edge 只处理边缘；Surface 只处理表面。
+
+== Tool:Geometry:Max; Tool:Geometry:Min; Tool:Geometry:Sharp; Tool:Geometry:Soft; Tool:Geometry:RSharp; Tool:Geometry:RSoft; Tool:Geometry:Edge; Tool:Geometry:Surface
+# ClayPolish 参数
+- Max / Min：判断“锐边”和“平面”的角度范围。
+- Sharp / Soft：锐化边缘与平滑表面的强度。
+- RSharp / RSoft：锐化与平滑重复的次数。
+- Edge / Surface：只抛光边缘或只抛光表面。
+
+== Tool:Geometry:s.Smoothness
+# 平滑度（Smoothness，动态细分）
+动态细分时的平滑强度。
+
+== Tool:Initialize:QCube
+# QCube 立方体
+把当前子工具替换为一个四边面立方体，X/Y/Z Res 设定每个方向的分段数。ZModeler 硬表面建模的起点。
+! 会替换当前子工具的网格。
+
+== Tool:Initialize:QSphere
+# QSphere 球体
+把当前子工具替换为由立方体细分而来的四边面球（拓扑很规整，适合雕刻）。
+
+== Tool:Initialize:QGrid
+# QGrid 平面
+把当前子工具替换为一个四边面平面网格。
+
+== Tool:Initialize:QCyl X; Tool:Initialize:QCyl Y; Tool:Initialize:QCyl Z
+# QCyl 圆柱
+把当前子工具替换为沿 X / Y / Z 轴的圆柱。
+
+== Tool:Initialize:X Res; Tool:Initialize:Y Res; Tool:Initialize:Z Res
+# 分段数（X / Y / Z Res）
+初始化形状在各方向的分段数，先设好再点 QCube、QGrid 等。
+
+== Tool:Unified Skin:Make Unified Skin
+# 生成统一蒙皮（Make Unified Skin）
+根据当前模型生成一个均匀的新网格（新工具），Resolution 控制精度，Smooth 平滑。
+
+== Tool:Display Properties:DRes
+# 显示分辨率（DRes）
+DSmooth 显示平滑的细分程度。
+
+== Tool:Thick Skin:Thick Skin; Tool:Thick Skin:Thickness
+# 厚皮肤
+开启后给单面网格显示厚度，Thickness 设厚度。
+
+== Tool:Layers:SelectUp; Tool:Layers:SelectDown; Tool:Layers:MoveUp; Tool:Layers:MoveDown; Tool:Layers:Rename; Tool:Layers:Duplicate; Tool:Layers:Delete
+# 图层管理
+选择上一个/下一个图层、调整顺序、重命名、复制、删除图层。
+
+== Tool:Texture Map:TextureMap
+# 纹理贴图槽
+点开选择子工具使用的贴图（需要 UV），也显示当前贴图缩略图。
+
+== Tool:Texture Map:Texture On
+# 显示贴图（Texture On）
+开关贴图在模型上的显示。
+
+== Tool:Texture Map:Fix Seam
+# 修复接缝（Fix Seam）
+修复贴图在 UV 接缝处的颜色断裂。
+
+== Tool:Displacement Map:Apply DispMap
+# 应用置换贴图（Apply DispMap）
+把置换贴图真正应用到网格上（需要足够的面数）。
+
+== Tool:Displacement Map:Clone Disp
+# 克隆置换贴图
+把置换贴图复制到 Alpha 面板，便于导出。
+
+== Tool:Normal Map:Clone NM
+# 克隆法线贴图（Clone NM）
+把烘焙好的法线贴图复制到「纹理」面板，然后在纹理面板导出为图片。
+
+== Tool:Normal Map:FlipG
+# 翻转绿色通道（FlipG）
+DirectX（虚幻、3ds Max 默认）和 OpenGL（Unity、Blender、Maya）法线贴图的绿色通道相反。目标软件里凹凸看起来反了，就打开它重新烘焙。
+
+== Tool:Normal Map:FlipR; Tool:Normal Map:FlipB; Tool:Normal Map:SwitchRG
+# 翻转 / 交换通道
+翻转红、蓝通道或交换红绿通道，以适配不同软件的法线规范。
+
+== Tool:Normal Map:Tangent
+# 切线空间（Tangent）
+开启生成切线空间法线贴图（蓝紫色，游戏和大多数软件使用）；关闭为物体空间法线贴图（彩色）。
+
+== Tool:Normal Map:Adaptive; Tool:Normal Map:SmoothUV; Tool:Normal Map:SNormals
+# 法线贴图选项
+Adaptive 更精确的采样；SmoothUV 使用平滑 UV；SNormals 使用平滑法线。
+
+== Tool:Vector Displacement Map:CreateAndExport VDMap
+# 生成并导出矢量置换贴图
+烘焙矢量置换贴图并导出为 EXR 文件。
+
+== Tool:UV Map:UV Map Border
+# UV 边距（UV Map Border）
+烘焙贴图时在 UV 岛边缘外扩的像素数，防止贴图接缝处露底色。
+
+== Tool:UV Map:AdjU; Tool:UV Map:AdjV; Tool:UV Map:ApplyAdj; Tool:UV Map:Hrepeat; Tool:UV Map:Vrepeat
+# UV 调整
+平移、重复 UV（AdjU/AdjV 平移，Hrepeat/Vrepeat 平铺次数），ApplyAdj 应用。
+
+== Tool:Contact:C1; Tool:Contact:C2; Tool:Contact:C3; Tool:Contact:Del; Tool:Contact:Strength; Tool:Contact:Apply
+# 接触点
+设置最多 3 个接触点，让配件跟随主体变形。Apply 应用，Del 删除。
+
+== Tool:Morph Target:Morph Width; Tool:Morph Target:Morph Height; Tool:Morph Target:MorphDist
+# 形变参数
+Morph 笔刷与形变目标相关的显示和距离参数。
+
+== Tool:Surface:Del
+# 删除噪波
+删除表面噪波设置。
+
+== Tool:Preview:Object Preview; Tool:Preview:Store; Tool:Preview:Restore
+# 物体预览
+小窗口预览模型；Store / Restore 保存和恢复预览角度。
+
+== Tool:Polypaint:Flip By Posable Symmetry; Tool:Polypaint:Mirror By Posable Symmetry
+# 按姿态对称翻转 / 镜像颜色
+在使用可摆姿态对称的模型上，把多边形绘制颜色翻转或镜像到另一侧。
+
+== Tool:Import:Add; Tool:Import:Tri2Quad; Tool:Import:Weld
+# 导入选项
+- Add：导入的网格作为新子工具，而不是替换当前子工具。
+- Tri2Quad：把成对三角面转成四边面。
+- Weld：焊接重合顶点。
+
+== Tool:SimpleBrush
+# SimpleBrush
+2.5D 绘画用的默认工具（不是 3D 模型）。在它上面无法雕刻，3D 雕刻请选择或载入一个 3D 模型。
+
+== Tool:Cylinder3D; Tool:Sphere3D; Tool:Cube3D; Tool:Cone3D; Tool:Ring3D; Tool:Plane3D
+# 基础 3D 物体
+参数化基础物体，只能调整「初始化」里的参数，不能直接雕刻。要雕刻请先点「生成多边形网格物体（Make PolyMesh3D）」。
+
+== Tool:Update GoZ; Tool:GoZ Current      Temporary button; Tool:GoZ All          Temporary button; Tool:GoZ Visible      Temporary button; Tool:Reset GoZ      Temporary button
+# GoZ 辅助按钮
+GoZ 的发送、更新、重置功能。
+
+== Transform:Info:X Component; Transform:Info:Y Component; Transform:Info:Z Component
+# 坐标分量
+显示当前位置的 X / Y / Z 坐标值。
+
+== Transform:Axis Rotation:<< R; Transform:Axis Rotation:R >>; Transform:Axis Rotation:Increment; Transform:Axis Rotation:Use Local; Transform:Axis Rotation:Use Pen
+# 轴向旋转
+按 Increment 设定的角度向左（<< R）或向右（R >>）旋转视图。
+
+== Brush:Curve:AccuCurve
+# 精确曲线（AccuCurve）
+让笔刷衰减曲线更精确地应用在表面上（笔触更锐利精准）。
+
+== Brush:Curve:Zero Curve; Brush:Curve:WrapMode; Brush:Curve:Curve By Pen; Brush:Curve:Pen Curve
+# 曲线选项
+Zero Curve 曲线归零；WrapMode 曲线循环次数；Curve By Pen 用笔压控制曲线。
+
+== Brush:Modifiers:MultiMesh Select
+# 多网格选择（MultiMesh Select）
+InsertMultiMesh 笔刷选择插入哪一个网格（也可以按 M 打开选择面板）。
+
+== Brush:Modifiers:Variations; Brush:Modifiers:Variations Selector
+# 变体（Variations）
+多网格笔刷每次插入时随机挑选不同的网格。
+
+== Brush:Modifiers:Weld Points; Brush:Modifiers:Tri Parts; Brush:Modifiers:Overlap; Brush:Modifiers:Stretch; Brush:Modifiers:Curve Res; Brush:Modifiers:Max Bend Angle; Brush:Modifiers:Projection Strength
+# 插入 / 曲线笔刷选项
+- Weld Points：插入网格首尾相连时焊接。
+- Curve Res：曲线笔刷生成网格的分辨率。
+- Max Bend Angle：曲线笔刷允许的最大弯折角度。
+- Overlap、Stretch：曲线插入时的重叠与拉伸方式。
+
+== Brush:Modifiers:Strength Multiplier; Brush:Modifiers:Pressure; Brush:Modifiers:Intensity
+# 强度倍增
+笔刷强度的额外倍数与笔压关联。
+
+== Brush:Modifiers:Trails; Brush:Modifiers:GPosition; Brush:Modifiers:LPosition; Brush:Modifiers:GOrientation; Brush:Modifiers:LOrientation; Brush:Modifiers:V Aperture; Brush:Modifiers:H Aperture; Brush:Modifiers:Tilt Brush; Brush:Modifiers:ConstantTilt
+# 高级修饰
+笔刷位置/方向的全局或局部采样、拖尾效果、光圈以及数位笔倾斜支持。
+
+== Brush:Depth:Brush Placement; Brush:Depth:Depth Mask; Brush:Depth:OuterDepth; Brush:Depth:InnerDepth; Brush:Depth:Brush Depth Curve; Brush:Depth:Infinite Depth
+# 深度遮罩
+限制笔刷只作用于离表面一定深度范围内（Inner / Outer Depth），防止刷到背面或远处。Infinite Depth 让笔刷穿透作用到所有深度。
+
+== Brush:Samples:Samples Radius; Brush:Samples:Normal; Brush:Samples:Pos; Brush:Samples:Stabilize Orientation; Brush:Samples:Ortho; Brush:Samples:Buildup; Brush:Samples:Fast Samples; Brush:Samples:Preserve Edge; Brush:Samples:ConstSamples; Brush:Samples:Stabilize Direction; Brush:Samples:Spotlight Projection
+# 采样参数
+笔刷计算“作用平面”时的采样方式：采样半径、法线/位置采样、稳定方向、正交方向、Buildup 堆积等。修改后笔刷手感会变，不确定就保持默认。
+
+== Brush:Smooth Brush Modifiers:Weighted Smooth Mode; Brush:Smooth Brush Modifiers:Weight Strength
+# 平滑模式
+Shift 平滑使用的算法。数值 0~5 对应不同平滑方式，有些更适合低模、硬边或保持体积。
+- 平滑效果不理想、把形体抹没了，可以试试改这个值。
+
+== Brush:Smooth Brush Modifiers:Alt Brush Size; Brush:Smooth Brush Modifiers:Min Connected Pts; Brush:Smooth Brush Modifiers:Converge Position; Brush:Smooth Brush Modifiers:Converge Radius; Brush:Smooth Brush Modifiers:Converge Color; Brush:Smooth Brush Modifiers:PolishStrength
+# 平滑选项
+Alt Brush Size 让平滑笔刷使用独立的笔刷大小；其余为平滑收敛和抛光强度参数。
+
+== Brush:Auto Masking:BackMaskInt; Brush:Auto Masking:BackMaskCurve
+# 背面遮罩强度 / 曲线
+BackfaceMask 的强度和衰减曲线。
+
+== Brush:Auto Masking:Directional; Brush:Auto Masking:ByPressure; Brush:Auto Masking:DirectionalMask Curve
+# 方向遮罩
+只影响朝向某方向的面。
+
+== Brush:Auto Masking:Auto Mask Mesh Insert; Brush:Auto Masking:Auto Mask FiberMesh; Brush:Auto Masking:FiberMesh Mask Curve
+# 插入 / 纤维自动遮罩
+插入网格后自动遮罩原有网格（只留新插入的部分可调整）；梳理纤维时沿长度自动遮罩。
+
+== Brush:Tablet Pressure:Size; Brush:Tablet Pressure:Z Intensity; Brush:Tablet Pressure:RGB Intensity; Brush:Tablet Pressure:BrushMod; Brush:Tablet Pressure:Brush Imbed; Brush:Tablet Pressure:Use Global Settings
+# 笔压关联
+点开对应项可以编辑笔压曲线：Size 控制大小随笔压变化，Z Intensity 控制强度随笔压变化。想要“轻轻画也有效果”就把曲线前段抬高。
+
+== Brush:Alpha and Texture:AlphaTile; Brush:Alpha and Texture:AlignToPath; Brush:Alpha and Texture:Vertical Aperture; Brush:Alpha and Texture:Horizontal Aperture; Brush:Alpha and Texture:Polypaint Mode; Brush:Alpha and Texture:Adaptive Map Size; Brush:Alpha and Texture:Magnify Curve; Brush:Alpha and Texture:Low Magnify; Brush:Alpha and Texture:High Magnify; Brush:Alpha and Texture:Max Alpha To Mesh Size; Brush:Alpha and Texture:Base Alpha; Brush:Alpha and Texture:Alpha Transition; Brush:Alpha and Texture:Base Texture; Brush:Alpha and Texture:Texture Transition
+# Alpha 与纹理选项
+- AlphaTile：在笔刷内平铺 Alpha。
+- AlignToPath：Alpha 沿笔划方向旋转（画缝线、链条时打开）。
+- Aperture：裁切 Alpha 的显示角度范围。
+- Base / Transition：两张 Alpha 或纹理之间的过渡。
+
+== Brush:Orientation:SpinCenter; Brush:Orientation:SpinAngle; Brush:Orientation:SpinRate
+# 旋转
+笔划时 Alpha 自动旋转的中心、角度和速度。
+
+== Brush:Twist:Twist Rate; Brush:Twist:Centrifugal; Brush:Twist:Radius
+# 扭转参数
+扭转类笔刷的扭转速度、离心力和半径。
+
+== Brush:Elasticity:Elasticity Strength; Brush:Elasticity:Elasticity Auto Adjust; Brush:Elasticity:Elasticity Auto Off; Brush:Elasticity:Simulation Iterations
+# 弹性参数
+Move Elastic 等笔刷的弹性强度和模拟迭代次数。
+
+== Brush:Create:Create MultiAlpha Brush
+# 创建多 Alpha 笔刷
+把多张 Alpha 打包成一个笔刷，使用时按 M 选择。
+
+== Brush:Create:Copy Meshes; Brush:Create:Copy One Mesh; Brush:Create:Paste Replace; Brush:Create:Paste Append; Brush:Create:Paste Insert; Brush:Create:Delete Mesh; Brush:Create:Edit Brush Credit
+# 编辑多网格笔刷
+在 InsertMultiMesh 笔刷里复制、粘贴、追加、删除网格，以及编辑笔刷作者信息。
+
+== Brush:Clip Brush Modifiers:BRadius; Brush:Clip Brush Modifiers:PolyGroup
+# Clip 选项
+BRadius：Clip 圆形笔刷的半径方式；PolyGroup：裁切时给被压平的面单独分组。
+
+== Brush:Surface:Noise; Brush:Surface:Edit; Brush:Surface:Del; Brush:Surface:Local Projection Mode; Brush:Surface:Dynamic Scale; Brush:Surface:Base Scale
+# 笔刷噪波
+给笔刷加 NoiseMaker 噪波纹理（Edit 编辑），笔划时把纹理刷到表面。
+
+== Brush:SculptrisPro:Enable; Brush:SculptrisPro:Use Global; Brush:SculptrisPro:Adaptive Size; Brush:SculptrisPro:Combined; Brush:SculptrisPro:SubDivide Size; Brush:SculptrisPro:UnDivide Ratio; Brush:SculptrisPro:Wants SculptrisPro
+# 笔刷的 Sculptris Pro 设置
+让这个笔刷单独开启动态拓扑，或使用全局设置（Stroke 面板）。
+
+== Brush:MaskMesh Modifiers:Resolution; Brush:MaskMesh Modifiers:Smoothness; Brush:MaskMesh Modifiers:Bevel
+# 遮罩网格选项
+MaskMesh 笔刷根据遮罩生成网格时的分辨率、平滑和倒角。
+
+== Texture:New; Texture:Clone; Texture:Clear; Texture:Remove
+# 新建 / 克隆 / 清除 / 移除纹理
+新建空白纹理、复制当前纹理、清空内容、从列表移除。
+
+== Texture:Adjust Colors
+# 调整颜色
+调整当前纹理的色相、饱和度、亮度等。
+
+== Texture:Flph; Texture:Flpv; Texture:Rot; Texture:Invr
+# 翻转 / 旋转 / 反相
+水平翻转、垂直翻转、旋转、反相当前纹理。
+- 从 ZBrush 导出的贴图在其他软件里上下颠倒时，在这里 Flpv 再导出。
+
+== Texture:MakeAlpha
+# 转为 Alpha
+把当前纹理转换成 Alpha。
+
+== Texture:Width; Texture:Height; Texture:Transparent; Texture:Grad; Texture:Cd; Texture:Main; Texture:Sec; Texture:Aa; Texture:Disp Scale
+# 纹理属性
+新建纹理的宽高、透明、渐变填充、颜色等设置。
+
+== Texture:Texture Off
+# 关闭纹理
+不使用纹理（笔刷不带纹理）。
+
+== Texture:Lightbox
+# 灯箱 › 纹理
+在灯箱中浏览纹理。
+
+== Texture:Image Plane:Load Image
+# 加载参考图（Image Plane）
+加载一张参考图显示在画布上。可以调整模型透明度对照。
+
+== Texture:Image Plane:Reference Views:Front; Texture:Image Plane:Reference Views:Back; Texture:Image Plane:Reference Views:Right; Texture:Image Plane:Reference Views:Left; Texture:Image Plane:Reference Views:Top; Texture:Image Plane:Reference Views:Btm; Texture:Image Plane:Reference Views:Cust1; Texture:Image Plane:Reference Views:Cust2; Texture:Image Plane:Reference Views:Store View; Texture:Image Plane:Reference Views:<<; Texture:Image Plane:Reference Views:>>; Texture:Image Plane:Reference Views:All; Texture:Image Plane:Reference Views:Clear
+# 参考视图
+为前、后、右、左、上、下和两个自定义视角分别保存参考图和相机角度。点对应按钮就切换到那个视角并显示它的参考图。
+- 先摆好视角、加载好参考图，再点 Store View 存储。
+
+== Texture:Image Plane:Reference Views:Model Opacity; Texture:Image Plane:Reference Views:MO
+# 模型透明度
+让模型半透明，方便与参考图对照。
+
+== Alpha:Modify:MidValue
+# 中间值（MidValue）
+Alpha 中哪个灰度值代表“既不凸也不凹”。默认 0（黑色为基准）；使用灰色为基准的置换图时设为 50。
+
+== Alpha:Modify:Seamless
+# 无缝（Seamless）
+让 Alpha 边缘变得可以无缝平铺。
+
+== Alpha:Modify:Blur; Alpha:Modify:Noise; Alpha:Modify:Contrast; Alpha:Modify:Intensity; Alpha:Modify:Rf; Alpha:Modify:Max; Alpha:Modify:Aa; Alpha:Modify:NRadius; Alpha:Modify:H Tiles; Alpha:Modify:V Tiles; Alpha:Modify:Surface; Alpha:Modify:AlphaAdjust
+# Alpha 调整
+模糊、噪波、对比度、强度、平铺次数（H/V Tiles）、曲线调整（AlphaAdjust）等。改完 Alpha 效果立即作用到笔刷。
+
+== Alpha:Modify:S.Streak Length; Alpha:Modify:S.Density; Alpha:Modify:S.Intensity; Alpha:Modify:S.Strength; Alpha:Modify:S.Falloff
+# 条纹（Streak）
+给 Alpha 加上条纹状的拉伸效果。
+
+== Alpha:Transfer:Make Tx
+# 转为纹理（Make Tx）
+把 Alpha 复制为纹理。
+
+== Alpha:Transfer:Make St
+# 转为模板（Make St）
+把 Alpha 变成 Stencil 模板覆盖在画布上。
+
+== Alpha:Transfer:GrabDoc; Alpha:Transfer:CropAndFill; Alpha:Transfer:Alpha Depth Factor; Alpha:Transfer:Make Modified Alpha; Alpha:Transfer:Cc
+# 抓取 / 修改
+从画布深度抓取 Alpha（GrabDoc）、裁剪填充、生成修改后的 Alpha。
+
+== Alpha:Make 3D:Make 3D; Alpha:Make 3D:MRes; Alpha:Make 3D:MDep; Alpha:Make 3D:MSm; Alpha:Make 3D:DblS
+# 转为 3D
+把当前 Alpha 变成浮雕网格：MRes 分辨率，MDep 深度，MSm 平滑，DblS 双面。
+
+== Alpha:Alpha Off
+# 关闭 Alpha
+笔刷不使用 Alpha（圆形衰减）。
+
+== Alpha:Lightbox; Alpha:Add To Spotlight; Alpha:Ep; Alpha:Alpha Width; Alpha:Blur Seam; Alpha:Flat
+# Alpha 杂项
+在灯箱浏览 Alpha、把 Alpha 加到 Spotlight、Alpha 宽度、接缝模糊等。
+
+== Material:MatCap Red Wax
+# MatCap Red Wax
+ZBrush 默认的红蜡材质，看起来很漂亮，但对比度不高，细节看不太清。精修时可以换成 MatCap Gray、SkinShade4 或 BasicMaterial。
+
+== Material:MatCap Gray
+# MatCap Gray
+灰色 MatCap 材质，形体和细节看得很清楚，很多人雕刻时用它。
+
+== Material:SkinShade4
+# SkinShade4
+标准着色器材质，会受灯光影响，适合配合多边形绘制看颜色效果。
+
+== Material:Chalk; Material:Chrome A
+# 其他材质
+Chalk 粉笔质感（适合看细节）；Chrome A 金属反射材质。
+
+== Material:Matcap Maker:MatCap; Material:Matcap Maker:Sample; Material:Matcap Maker:MatCap Falloff; Material:Matcap Maker:Gloss; Material:Matcap Maker:Contrast; Material:Matcap Maker:Refine; Material:Matcap Maker:Saturation; Material:Matcap Maker:Intensity; Material:Matcap Maker:BackLight; Material:Matcap Maker:Specular; Material:Matcap Maker:B
+# MatCap 制作参数
+点 MatCap 后在画布上的图片（参考球）上点取多个位置采样，制作自己的 MatCap；其余滑条调光泽、对比、饱和度、背光、高光。
+
+== Light:Lights Type:Sun; Light:Lights Type:Point; Light:Lights Type:Spot; Light:Lights Type:Glow; Light:Lights Type:Radial
+# 灯光类型
+Sun 太阳光（平行光，最常用）；Point 点光；Spot 聚光；Glow 发光；Radial 径向光。
+
+== Light:Lights Properties:Shadow
+# 阴影
+开启当前灯光的阴影。
+
+== Light:Save; Light:Load
+# 保存 / 载入灯光
+把灯光设置保存为文件或载入。
+
+== Light:Background:On; Light:Background:Texture; Light:Background:Longitude; Light:Background:Latitude; Light:Background:Tilt; Light:Background:Rotate With Object; Light:Background:Zoom; Light:Background:Create; Light:Background:Exposure; Light:Background:Gamma; Light:Background:Blur; Light:Background:Samples; Light:Background:Reflect
+# 背景环境
+开启后把一张环境图（或 LightCap）作为画布背景，可以调整经纬度、倾斜、缩放、曝光、模糊，并选择是否被模型反射、是否跟随模型旋转。
+
+== Render:BPR RenderPass:Com; Render:BPR RenderPass:Img; Render:BPR RenderPass:Dep; Render:BPR RenderPass:Shdw; Render:BPR RenderPass:AmOc; Render:BPR RenderPass:Mask; Render:BPR RenderPass:Sss; Render:BPR RenderPass:Floor
+# BPR 渲染分层
+BPR 渲染后生成的各个分层：Com 合成图、Img 纯颜色、Dep 深度、Shdw 阴影、AmOc 环境光遮蔽、Mask 遮罩（抠图用）、Sss 次表面、Floor 地面。点缩略图可以单独导出，在 Photoshop 里分层合成。
+
+== Render:BPR RenderPass:SSharp
+# 锐化（SSharp）
+BPR 渲染后的锐化程度。
+
+== Render:BPR RenderPass:VBlur Radius
+# 视图模糊半径
+BPR 景深模糊的半径。
+
+== Render:BPR RenderPass:Reuse Existing Maps
+# 复用已有贴图
+重新渲染时复用已计算的阴影/AO，加快速度（只改了材质颜色时有用）。
+
+== Render:BPR Shadow:FStrength; Render:BPR Shadow:GStrength
+# 阴影强度
+FStrength：模型自身阴影的强度；GStrength：地面阴影的强度（背景是纯色时可以调低）。
+
+== Render:BPR Shadow:Angle; Render:BPR Shadow:Rays; Render:BPR Shadow:Res; Render:BPR Shadow:Blur
+# 阴影质量
+Angle 阴影柔和度（越大越软）；Rays 光线数（越多越干净但越慢）；Res 阴影分辨率；Blur 模糊。
+
+== Render:BPR Shadow:Gamma; Render:BPR Shadow:VDepth; Render:BPR Shadow:LDepth; Render:BPR Shadow:Spd; Render:BPR Shadow:Falloff; Render:BPR Shadow:Max Dist; Render:BPR Shadow:DistFalloff
+# 阴影细节参数
+阴影的伽马、深度偏移（VDepth / LDepth，解决阴影“漏光”或“自阴影瑕疵”）、衰减和最大距离。
+
+== Render:BPR AO:FStrength; Render:BPR AO:GStrength; Render:BPR AO:Angle; Render:BPR AO:Rays; Render:BPR AO:Res; Render:BPR AO:Blur; Render:BPR AO:Gamma; Render:BPR AO:VDepth; Render:BPR AO:LDepth; Render:BPR AO:Spd; Render:BPR AO:Falloff; Render:BPR AO:Max Dist; Render:BPR AO:DistFalloff
+# AO 参数
+环境光遮蔽的强度（FStrength 模型 / GStrength 地面）、柔和度、光线数、分辨率、模糊等。缝隙处脏黑太重就调低 FStrength。
+
+== Render:Render Properties:Shadows; Render:Render Properties:Shadow&AO; Render:Render Properties:AOcclusion; Render:Render Properties:Sss
+# 渲染开关
+BPR 渲染时是否计算阴影、AO、次表面散射。关掉不需要的项可以加快渲染。
+
+== Render:Render Properties:SmoothNormals; Render:Render Properties:Draw MicroMesh; Render:Render Properties:Draw NoiseMaker3D; Render:Render Properties:HDGeometry; Render:Render Properties:Fibers
+# 渲染内容开关
+渲染时是否使用平滑法线、显示 MicroMesh、3D 噪波、HD 几何体和纤维。
+
+== Render:Render Properties:Global Ambient; Render:Render Properties:Global Diffuse; Render:Render Properties:Global Specular; Render:Render Properties:Exp; Render:Render Properties:Vibrant; Render:Render Properties:3D Posterize
+# 全局光照参数
+渲染整体的环境光、漫反射、高光倍数和曝光等。
+
+== Render:Fade Color; Render:Fade Opacity
+# 淡出颜色
+渲染时远处淡出的颜色和透明度。

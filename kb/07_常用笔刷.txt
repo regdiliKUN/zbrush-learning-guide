@@ -1,0 +1,118 @@
+// ZBrush 学习指南 知识库：常用笔刷（在笔刷面板 / 笔刷弹出框里悬停时可用）
+
+== Brush:Smooth
+# Smooth 平滑
+抹平表面的凹凸。任何时候按住 Shift 就是平滑笔刷，松开回到原笔刷。
+- 在笔刷弹出框里按住 Shift 再选别的平滑笔刷（如 SmoothPeaks、SmoothValleys），可以更换 Shift 对应的平滑笔刷。
+
+== Brush:SmoothPeaks; Brush:SmoothValleys; Brush:SmoothStronger; Brush:SmoothDirectional
+# 平滑变体
+SmoothPeaks 只抹平凸起，SmoothValleys 只填平凹槽，SmoothStronger 更强力，SmoothDirectional 沿笔划方向平滑。
+
+== Brush:Inflat
+# Inflat 膨胀
+沿法线把表面鼓起来（Alt 收缩）。适合加粗、做饱满的形体、把刻线两边鼓起来。
+
+== Brush:Pinch
+# Pinch 收紧
+把表面往笔刷中心捏拢，让边缘、折痕变锐利。刻完褶皱后用它收紧折线。
+
+== Brush:SnakeHook
+# SnakeHook 蛇钩
+从表面拉出长长的突起（角、触手、头发块）。配合 DynaMesh 或 Sculptris Pro 使用，拉长后网格会被重新均匀。
+
+== Brush:Move Elastic
+# Move Elastic 弹性移动
+像 Move 一样拖动，但会尽量保持表面形状和体积，适合调整大块形体而不让它变形。
+
+== Brush:Nudge
+# Nudge 推动
+沿表面推动网格点而不改变表面形状，用来微调边线位置。
+
+== Brush:Polish; Brush:mPolish
+# Polish / mPolish 抛光
+把表面抛光平整，mPolish 会保持边缘锐利，适合硬表面和风格化雕刻。
+
+== Brush:Magnify
+# Magnify 放大
+把表面向外推开，让局部鼓起。
+
+== Brush:Blob
+# Blob
+带噪波的膨胀，做肉块、泡泡状起伏。
+
+== Brush:Layer
+# Layer 层
+以固定高度抬起表面，形成平顶的一层（做贴片、补丁）。
+
+== Brush:ClayTubes
+# ClayTubes 黏土管
+条状堆积黏土，笔触明显，适合传统雕塑风格的起形、肌肉走向。
+
+== Brush:Slash3; Brush:Slash2; Brush:Slash1
+# Slash 刻线
+刻锐利细线、皱纹，类似 DamStandard 的变体。
+
+== Brush:CurveTube
+# CurveTube 曲线管
+沿画出的曲线生成管子（电线、绳子、管道）。画完后可以点曲线修改，Shift 点曲线可以“冻结”生成网格。
+
+== Brush:CurveStrapSnap
+# CurveStrapSnap 绑带
+沿曲线生成贴在表面上的带子（皮带、绷带）。
+
+== Brush:IMM Primitives; Brush:IMM Parts
+# IMM 插入多网格
+插入各种基础形状（球、管、立方体等）或零件。按 M 选择插哪一个，插入后会自动遮罩其他部分方便调整。
+- 在 DynaMesh 模式下按住 Alt 插入可以做减法（挖洞）。
+
+== Brush:Insert Sphere; Brush:InsertSphere; Brush:Insert Cube; Brush:InsertCube; Brush:Insert Cylinder; Brush:InsertCylinder
+# 插入基础形状
+在表面插入一个球 / 立方体 / 圆柱，作为新的网格部分，常用于 DynaMesh 拼草模。
+
+== Brush:ClipCurve; Brush:ClipRect; Brush:ClipCircle; Brush:ClipCircleCenter
+# Clip 裁切
+按住 Ctrl+Shift 使用：画一条线（或矩形/圆），把线一侧的网格“压”到线上，像一刀切平。
+- 画线时按住 Alt 可以在直线和曲线之间切换；按空格移动线的位置。
+! 它只是把点压平，不会真正删除网格。
+
+== Brush:TrimCurve; Brush:TrimLasso; Brush:TrimRect; Brush:TrimCircle
+# Trim 修剪
+按住 Ctrl+Shift 使用：真正把线一侧的网格切掉并封口。
+! 要求网格没有细分级别。
+
+== Brush:SliceCurve; Brush:SliceLasso; Brush:SliceRect; Brush:SliceCircle
+# Slice 切分
+按住 Ctrl+Shift 使用：沿线把网格切分成不同的多边形组（不删除），之后可以 Groups Split 拆开。
+
+== Brush:MaskLasso; Brush:MaskRect; Brush:MaskCurve; Brush:MaskCircle
+# 遮罩选区笔刷
+按住 Ctrl 使用的套索、矩形、曲线、圆形遮罩方式。在 Ctrl 状态下打开笔刷弹出框选择。
+
+== Brush:ZRemesherGuides
+# ZRemesherGuides 重拓扑引导
+在模型上画曲线，告诉 ZRemesher 边循环应该沿哪个方向走（例如眼睛、嘴巴周围）。
+
+== Brush:Morph
+# Morph 形变恢复
+把表面局部恢复到「形变目标」存储的形状。需要先在 工具 › 形变目标 里 StoreMT。
+
+== Brush:Topology
+# Topology 拓扑笔刷
+在表面画线生成新的网格（类似快速重拓扑），按 Ctrl+Shift 设定厚度。
+
+== Brush:Chisel3D; Brush:Chisel
+# Chisel 凿刻
+用 VDM（矢量置换）笔刷印出复杂的形状，例如耳朵、眼睛、鼻子等现成部件。
+
+== Brush:Dam_Standard
+# Dam_Standard
+旧版名称的 DamStandard，刻锐利凹线。
+
+== Brush:Groom Hair Toss; Brush:GroomBlower; Brush:GroomHairBall; Brush:GroomTurbulence; Brush:GroomClumps; Brush:GroomSpike; Brush:GroomStrandFlow; Brush:Groom Lengthen
+# Groom 梳理笔刷
+专门梳理 FiberMesh 纤维的笔刷：吹、聚拢、拉长、扭转、成簇等。
+
+== Brush:Cloth Simulation; Brush:ClothMove; Brush:ClothHook; Brush:ClothPinch; Brush:ClothTwist; Brush:ClothGravity
+# 布料笔刷（Cloth）
+（2022+ 动力学）带物理模拟的笔刷：拉拽、钩住、收紧时模拟布料的褶皱和下垂。参数在「动力学」面板。

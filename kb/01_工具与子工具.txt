@@ -1,0 +1,374 @@
+// ZBrush 学习指南 知识库：工具（Tool）面板顶部 + 子工具（SubTool）
+// 格式说明见 00_格式说明.txt。键 = ZBrush 内部英文路径（大小写、空格不敏感）。
+
+== Tool:*
+# 工具面板（Tool）
+ZBrush 里一切“模型”都叫工具（Tool）。这个面板管理当前模型：载入/保存 .ZTL、导入导出 OBJ/FBX 等、子工具、几何体细分、遮罩、多边形组、UV、贴图烘焙等几乎所有模型相关功能。
+- 「另存为」保存的是 .ZTL 模型文件，只含当前工具；想连同场景、灯光、材质一起保存，用「文件 › 另存为」保存 .ZPR 项目。
+- 工具面板很长，善用面板标题右上角的折叠按钮和「首选项 › 界面 › 一次只开一个子面板」。
+
+== Tool:Load Tool
+# 载入工具（Load Tool）
+打开一个 .ZTL 模型文件，作为新的工具加到工具列表里。
+- 只是载入到列表，画布上不会自动出现；在画布上拖一下画出来，然后按 T 进入编辑模式才能雕刻。
+- 如果想同时恢复视角、材质、灯光，请用「文件 › 打开」打开 .ZPR 项目。
+
+== Tool:Save As
+# 另存为（Save As）
+把当前工具（包括全部子工具、细分级别、多边形组、遮罩、图层、形变目标）保存为 .ZTL 文件。
+- .ZTL 不保存材质设置、灯光和摄像机，那些要存成 .ZPR 项目。
+- 养成习惯：改到重要阶段就“另存为”一个带版本号的新文件，ZBrush 的撤销不跨文件。
+
+> Ctrl+S 是「文件 › 另存为」（项目），不是这个按钮
+
+== Tool:Load Tools From Project
+# 从项目载入工具（Load Tools From Project）
+从一个 .ZPR 项目文件里只取出其中的工具（模型），不替换你当前的场景、材质和灯光。
+- 适合“我只想要那个项目里的模型”时使用。
+
+== Tool:Copy Tool
+# 复制工具（Copy Tool）
+把当前整个工具（含全部子工具）复制到内存。之后可用「粘贴工具」生成一个一模一样的新工具。
+- 常用于：在副本上做破坏性试验（DynaMesh、ZRemesher）前先备份一份。
+
+== Tool:Paste Tool
+# 粘贴工具（Paste Tool）
+把「复制工具」存到内存里的工具粘贴成一个新工具，原工具不变。
+
+== Tool:Import
+# 导入（Import）
+导入 OBJ、FBX、STL、GoZ 等格式的网格。
+! 导入会“替换当前选中的子工具”的网格。如果当前子工具里有你要的东西，先「复制」一个子工具或新建工具再导入。
+- 想作为新子工具加入，用「子工具 › 追加」或「插入」，或者先导入成独立工具再追加。
+- 导入后子工具会改名为文件名。
+
+== Tool:Import:*
+# 导入选项
+控制导入网格时的处理：
+- Add / 添加：作为新子工具追加，而不是替换当前子工具。
+- Tri2Quad：导入时把成对的三角面合并成四边面。
+- Weld：导入时焊接重合的顶点（OBJ 被切开的 UV 边常会导致顶点分离）。
+
+== Tool:Export
+# 导出（Export）
+把当前选中的“一个”子工具导出为 OBJ / FBX / STL 等格式（在保存对话框里选格式）。
+- 只导出当前子工具的当前细分级别；想一次导出全部，用 Z插件 里的 FBX 导出/导入 或「3D打印工具集」。
+- 导出前常用的检查：是否在想要的细分级别、是否需要先 MergeVisible 合并。
+
+== Tool:Clone
+# 克隆（Clone）
+复制出一个只包含“当前子工具”的新工具（不是整套子工具）。
+- 想复制整套模型请用「复制工具」+「粘贴工具」。
+
+== Tool:Make PolyMesh3D
+# 生成多边形网格物体（Make PolyMesh3D）
+把参数化物体（球、圆柱、立方体等基础 3D 物体）、ZSphere 骨架或 Shadowbox 等转换成可以雕刻的多边形网格（PolyMesh3D）。
+- 灰色的基础物体（Sphere3D、Cylinder3D 等）只能调参数，不能直接雕刻，必须先点这个。
+- 转换后工具名前会多出 PM3D_。
+
+== Tool:GoZ
+# GoZ
+一键把当前子工具发送到已关联的外部软件（Maya、3ds Max、Blender 插件、Photoshop 等），改完再一键送回 ZBrush。
+- 第一次使用会让你选择目标软件。
+- All：发送所有子工具；Visible：只发送可见子工具。
+
+> Ctrl+G
+== Tool:All
+# GoZ All
+用 GoZ 把全部子工具发送到外部软件。
+> Ctrl+Shift+G
+
+== Tool:Visible
+# GoZ 可见（Visible）
+用 GoZ 只发送当前可见的子工具。
+
+== Tool:R
+# R（还原 GoZ 目标）
+重新选择 GoZ 要连接的外部软件。
+
+== Tool:Lightbox
+# 灯箱 › 工具
+打开灯箱（Lightbox）浏览 ZBrush 自带和你自己保存的模型、项目。双击即可载入。
+> , （逗号）打开/关闭灯箱
+
+== Tool:SubTool:*
+# 子工具（SubTool）
+一个工具里可以有很多子工具，每个子工具是一块独立的网格（比如身体、衣服、头发、配件各一个）。只能雕刻当前选中的那一个子工具。
+- 点列表里的缩略图切换子工具；按住 Alt 在画布上点模型的某个部分可以快速选中它所在的子工具。
+- 眼睛图标控制显示/隐藏；按住 Shift 点眼睛可以一键显示或隐藏其他全部子工具。
+- 子工具越多越吃显存，但分开做比合在一起更好管理。
+
+== Tool:SubTool:Visible Count
+# 可见数量（Visible Count）
+设置子工具列表一次显示多少行。数值大，列表更长，翻找更方便。
+
+== Tool:SubTool:Subtool Scrollbar
+# 子工具列表滚动条
+拖动它翻看子工具列表。也可以在列表上用鼠标滚轮。
+
+== Tool:SubTool:List All
+# 列出全部（List All）
+弹出所有子工具的名字列表，点名字即可选中。子工具多到列表翻不过来时非常好用。
+
+== Tool:SubTool:SelectUp
+# 选择上一个（SelectUp）
+选中列表中上方的那个子工具。
+
+== Tool:SubTool:SelectDown
+# 选择下一个（SelectDown）
+选中列表中下方的那个子工具。
+
+== Tool:SubTool:New Folder
+# 新建文件夹（New Folder）
+（ZBrush 2021+）把当前子工具放进一个新的子工具文件夹，用来分组管理（例如“头部”“衣服”“配件”）。
+- 文件夹可以整体显示/隐藏、合并、改名，但文件夹本身不是网格。
+- 在缩略图上拖动可以把子工具拖进/拖出文件夹。
+
+== Tool:SubTool:MoveUp
+# 上移（MoveUp）
+把当前子工具在列表里往上移一格。只影响列表顺序，不影响模型位置。
+
+== Tool:SubTool:MoveDown
+# 下移（MoveDown）
+把当前子工具在列表里往下移一格。
+- 合并向下（MergeDown）会合并“当前子工具和它下面那个”，所以有时要先调整顺序。
+
+== Tool:SubTool:Rename
+# 重命名（Rename）
+给当前子工具改名。导出时文件名、导入匹配、插件按名字查找都依赖这个名字，建议起有意义的英文名。
+
+== Tool:SubTool:AutoReorder
+# 自动排序（AutoReorder）
+按多边形数量从多到少重新排列全部子工具。
+
+== Tool:SubTool:All Low
+# 全部最低（All Low）
+把所有子工具都切到各自最低的细分级别。摆姿势、Transpose 调整整体比例前常用，速度更快。
+
+== Tool:SubTool:All High
+# 全部最高（All High）
+把所有子工具切到各自最高的细分级别。渲染、导出高模前用。
+
+== Tool:SubTool:All To Home
+# 全部回到起始状态（All To Home）
+配合 Gizmo/Transpose 的“舞台”功能：把所有子工具切到 Home Stage（起始姿态）。
+
+== Tool:SubTool:All To Target
+# 全部到目标状态（All To Target）
+把所有子工具切到 Target Stage（目标姿态）。与 All To Home 配合在“摆好的姿势”和“原始姿势”之间切换。
+
+== Tool:SubTool:Copy
+# 复制子工具（Copy）
+把当前子工具复制到剪贴板，然后可以在另一个工具里用「粘贴」加进去。跨工具搬运子工具时使用。
+
+== Tool:SubTool:Paste
+# 粘贴子工具（Paste）
+把用「复制」存到剪贴板的子工具粘贴为当前工具的新子工具。
+
+== Tool:SubTool:Duplicate
+# 复制（Duplicate）
+在原位复制出一个一模一样的子工具（在当前子工具正下方）。
+- 常见用法：做破坏性操作（DynaMesh、ZRemesher、布尔）前先复制一份做备份；制作对称配件、做衣服内衬等。
+- 复制品和原件完全重叠，记得隐藏一个或挪开，否则看起来像没变化。
+
+== Tool:SubTool:Append
+# 追加（Append）
+从弹出的工具列表里选一个工具（或基础物体），把它作为新的子工具追加到列表最底部。
+- 追加的物体会出现在世界中心，大小按它自己的尺寸，可能很大或很小，用 Gizmo 调整。
+- 想追加自己磁盘上的模型：先「载入工具」把它载入列表，再追加。
+
+== Tool:SubTool:Insert
+# 插入（Insert）
+和「追加」一样添加新子工具，但插在当前子工具的正下方，而不是列表最底部。
+
+== Tool:SubTool:Delete
+# 删除（Delete）
+删除当前选中的子工具。
+! 这个操作不能撤销（会弹出确认框）。不确定就先另存一份文件。
+
+== Tool:SubTool:Del Other
+# 删除其他（Del Other）
+删除除当前子工具外的所有子工具。不可撤销，慎用。
+
+== Tool:SubTool:Del All
+# 全部删除（Del All）
+删除所有子工具。不可撤销。
+
+== Tool:SubTool:Split Hidden
+# 拆分隐藏（Split Hidden）
+把当前子工具中“被隐藏的部分”和“可见部分”拆成两个子工具。
+- 先用 Ctrl+Shift 框选/点选只显示想拆出的部分，再点它。
+- 模型有细分级别时也能用。
+
+== Tool:SubTool:Groups Split
+# 按组拆分（Groups Split）
+按多边形组把当前子工具拆分：每个多边形组变成一个独立子工具。
+- 组很多时会生成大量子工具，先确认分组是否合理。
+
+== Tool:SubTool:Split To Similar Parts
+# 拆分为相似部件（Split To Similar Parts）
+把网格中互不相连的部件拆开，并把形状、点数相同的部件放进同一个子工具（例如一堆相同的铆钉放一起）。
+
+== Tool:SubTool:Split To Parts
+# 拆分为部件（Split To Parts）
+把网格中每一块“互不相连”的部分拆成独立子工具。
+- 适合：导入的一整块模型其实由很多零件组成；清理碎面后检查。
+! 不能撤销；只有一块网格时会弹出“网格不含多个部分”的提示。
+
+== Tool:SubTool:Split Unmasked Points
+# 拆分未遮罩点（Split Unmasked Points）
+把“没有被遮罩”的部分拆出来成为新的子工具，遮罩部分留在原子工具里。
+
+== Tool:SubTool:Split Masked Points
+# 拆分遮罩点（Split Masked Points）
+把“被遮罩”的部分拆出来成为新的子工具。
+
+== Tool:SubTool:MergeDown
+# 向下合并（MergeDown）
+把当前子工具和列表中它下面那个子工具合并成一个。
+- 两者细分级别不同会弹提示，合并后只保留共同的最低级别以下的数据。
+! 不能撤销。
+
+== Tool:SubTool:MergeSimilar
+# 合并相似（MergeSimilar）
+把所有和当前子工具“点数、面数完全相同”的子工具合并到一起（例如多个复制出来的相同零件）。
+
+== Tool:SubTool:MergeVisible
+# 合并可见（MergeVisible）
+把所有可见的子工具合并成一个“新工具”（原工具保留不变），新工具在工具列表里。
+- 导出整体模型、3D 打印前很常用。
+- 下面的 Weld、Uv 开关决定合并时是否焊接接缝、保留 UV。
+
+== Tool:SubTool:Weld
+# 焊接（Weld）
+配合 MergeVisible / MergeDown：合并时把位置重合的边界点焊接在一起。
+
+== Tool:SubTool:Uv
+# UV（合并时保留）
+配合合并：合并时保留各子工具的 UV。
+
+== Tool:SubTool:Make Boolean Mesh
+# 生成布尔网格（Make Boolean Mesh）
+（Live Boolean）根据子工具的加/减/交设置计算真正的布尔结果，生成一个新工具。
+- 先在「渲染 › 渲染布尔」里开启 Live Boolean，再在子工具上设置每个子工具的运算方式（加、减、交）。
+- 顺序很重要：减法子工具只影响它“上面”的子工具。
+
+== Tool:SubTool:DSDiv
+# DSDiv（布尔动态细分）
+生成布尔网格时，是否先把动态细分（Dynamic Subdiv）的效果转成真实网格再计算。
+
+== Tool:SubTool:BevelPro
+# BevelPro
+打开 BevelPro 插件，对布尔、硬表面模型做倒角。
+
+== Tool:SubTool:A.Left; Tool:SubTool:A.HCenter; Tool:SubTool:A.Right; Tool:SubTool:A.Top; Tool:SubTool:A.VCenter; Tool:SubTool:A.Bottom
+# 对齐（Align）
+把“可见子工具”按当前子工具对齐：左对齐、水平居中、右对齐、顶对齐、垂直居中、底对齐（按屏幕方向）。
+- 摆配件、排列字母等时很方便。
+
+== Tool:SubTool:D.Left; Tool:SubTool:D.HCenter; Tool:SubTool:D.Right; Tool:SubTool:D.Top; Tool:SubTool:D.VCenter; Tool:SubTool:D.Bottom
+# 分布（Distribute）
+把可见子工具在屏幕方向上等间距排开（按左边、中心、右边等基准）。
+
+== Tool:SubTool:ReMesh All
+# 全部重建网格（ReMesh All）
+把所有“可见”子工具合并成一个包裹它们的新网格（类似 DynaMesh 的体素重建），生成在当前子工具下方。
+- Res 控制精度；Polish 让表面更光滑；PolyGrp 保留多边形组。
+- 适合：快速做一个整体外壳、把多块拼接的草模合成一块。
+
+== Tool:SubTool:Res
+# 分辨率（Res，ReMesh All）
+「全部重建网格」的精度，越大细节越多、面数越高。
+
+== Tool:SubTool:Polish
+# 抛光（Polish，ReMesh All）
+「全部重建网格」后对结果做抛光平滑的强度。
+
+== Tool:SubTool:PolyGrp
+# 多边形组（PolyGrp，ReMesh All）
+重建时保留原各子工具的多边形组。
+
+== Tool:SubTool:ProjectAll
+# 全部投射（ProjectAll）
+把所有“可见”的其他子工具的细节（形状、颜色、多边形组）投射到当前子工具上。
+- 典型流程：重拓扑后，复制旧高模 → 新拓扑细分几级 → 每级 ProjectAll，把雕刻细节转移过来。
+- Dist 投射距离太大会吸到不该吸的部分，太小会漏掉细节。
+
+== Tool:SubTool:Project History
+# 投射历史（Project History）
+（Pro）把 Undo History 中某一步的形状投射回当前网格。
+
+== Tool:SubTool:Dist
+# 投射距离（Dist）
+ProjectAll 的最大搜索距离。数值是模型尺寸的比例。凹陷细节丢失时加大，出现吸附错乱时减小。
+
+== Tool:SubTool:Mean
+# 平均（Mean）
+ProjectAll 时取多个命中结果的平均位置，结果更平滑。
+
+== Tool:SubTool:Geometry
+# 几何（投射几何形状）
+ProjectAll 是否投射形状。关掉则只投射颜色等。
+
+== Tool:SubTool:Color
+# 颜色（投射多边形绘制）
+ProjectAll 是否同时投射多边形绘制颜色（Polypaint）。
+
+== Tool:SubTool:PA Blur
+# 投射模糊（PA Blur）
+ProjectAll 结果的模糊程度，用于减少投射噪点。
+
+== Tool:SubTool:Farthest
+# 最远（Farthest）
+ProjectAll 时使用最远的命中点而不是最近的。处理内外两层表面时可能有用。
+
+== Tool:SubTool:ProjectionShell
+# 投射外壳（ProjectionShell）
+给当前子工具设定一个“包裹层”厚度，用于更精确地控制投射范围（配合 Outer / Inner 只向外或向内投射）。
+
+== Tool:SubTool:Outer
+# 外（Outer）
+只从表面外侧投射。
+
+== Tool:SubTool:Inner
+# 内（Inner）
+只从表面内侧投射。
+
+== Tool:SubTool:Reproject Higher Subdiv
+# 重新投射高细分（Reproject Higher Subdiv）
+修改了低细分级别的拓扑或形状后，重新计算更高细分级别，避免出现扭曲。
+
+== Tool:SubTool:Relief Repeat Count; Tool:SubTool:Relief Step Tolerance; Tool:SubTool:Relief Contrast; Tool:SubTool:Relief Blur Radius; Tool:SubTool:Project BasRelief
+# 浅浮雕投射（Project BasRelief）
+把其他可见子工具压平投射到当前子工具（一般是平板）上，生成浅浮雕效果，比如做硬币、徽章。
+- Relief Contrast 控制起伏对比；Relief Blur Radius 柔化。
+
+== Tool:SubTool:Extract
+# 提取（Extract）
+根据遮罩区域从当前子工具提取出一块有厚度的新子工具。常用于做衣服、护甲、皮带等贴合身体的部件。
+- 流程：先遮罩要做衣服的区域 → 调整 Thick（厚度）→ 点 Extract 预览 → 满意后点 Accept 生成新子工具。
+- S Smt 控制边缘平滑，Double 让厚度向两侧挤出。
+
+== Tool:SubTool:S Smt
+# 平滑（S Smt，提取）
+提取时边界的平滑程度。值越大边缘越圆顺。
+
+== Tool:SubTool:Thick
+# 厚度（Thick，提取）
+提取出的部件厚度。值是相对模型尺寸的比例，0 表示只生成单层面片。
+
+== Tool:SubTool:Accept
+# 接受（Accept）
+确认提取的预览结果，生成新的子工具。只点了 Extract 而不点 Accept 不会真正生成。
+
+== Tool:SubTool:Double
+# 双向（Double，提取）
+提取时同时向内和向外挤出厚度。
+
+== Tool:SubTool:TCorner
+# 转角（TCorner，提取）
+提取时边角处的处理方式。
+
+== Tool:SubTool:TBorder
+# 边界（TBorder，提取）
+提取时边界线的处理方式。

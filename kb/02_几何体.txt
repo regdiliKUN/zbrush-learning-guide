@@ -1,0 +1,406 @@
+// ZBrush 学习指南 知识库：工具 › 几何体编辑（Geometry）、几何体 HD
+
+== Tool:Geometry:*
+# 几何体编辑（Geometry）
+管理网格的面数和拓扑：细分级别、动态细分、边循环、折边、倒角、DynaMesh、ZRemesher、网格修复等。
+- 雕刻的基本思路：低面数时定大形，逐步 Divide 细分再刻细节，随时可以回到低级别改大形。
+- 很多操作（DynaMesh、ZRemesher、Close Holes）要求子工具没有细分级别。
+
+== Tool:Geometry:Lower Res
+# 降低细分级别（Lower Res）
+切到更低一级细分。在低级别修改的大形会自动传递到高级别，细节保留。
+> Shift+D
+
+== Tool:Geometry:Higher Res
+# 提高细分级别（Higher Res）
+切到更高一级细分（不会新建级别，只在已有级别间切换）。
+> D
+
+== Tool:Geometry:SDiv
+# 细分级别（SDiv）
+拖动滑条在已有的细分级别之间切换。数字越大面数越多。
+
+== Tool:Geometry:Cage
+# 笼（Cage）
+在最低细分级别显示高级别网格“包裹的形状”，让低模的点位置与高模形状对应，常用于导出低模给其他软件。
+! 会改变最低级别的形状。
+
+== Tool:Geometry:Rstr
+# 还原（Rstr）
+撤销 Cage 的效果，恢复低级别原来的点位置。
+
+== Tool:Geometry:Del Lower
+# 删除低级（Del Lower）
+删除当前级别以下的所有细分级别，当前级别成为最低级别。
+! 不可撤销。删除后无法再回到低模调大形。
+
+== Tool:Geometry:Del Higher
+# 删除高级（Del Higher）
+删除当前级别以上的所有细分级别，高级别的细节会丢失。
+- DynaMesh、ZRemesher、Close Holes 等操作前通常需要删掉细分级别。
+! 不可撤销。
+
+== Tool:Geometry:Freeze SubDivision Levels
+# 冻结细分级别（Freeze SubDivision Levels）
+暂时把细分级别“冻结”：模型回到最低级，你可以对低模做 ZRemesher、修改拓扑等操作，再点一次自动重建细分并把原有细节投射回来。
+- 适合：想重新拓扑但不想丢掉雕刻细节。
+
+== Tool:Geometry:Reconstruct Subdiv
+# 重建细分（Reconstruct Subdiv）
+从当前最低级别反推出一个更低的细分级别（要求网格原本就是规则细分出来的，比如从其他软件导入的高模）。
+- 导入没有细分级别的高模时，可以连续点几次找回低模级别。
+
+== Tool:Geometry:Convert BPR To Geo
+# BPR 转几何体（Convert BPR To Geo）
+把只在 BPR 渲染时出现的效果（如 MicroMesh、FiberMesh 渲染替换、NoiseMaker 3D 噪波）转成真实网格。
+
+== Tool:Geometry:Divide
+# 细分（Divide）
+把网格细分一级（每个四边面分成 4 个），面数约乘以 4，并新建一个细分级别。
+- Smt 开启时细分会让模型变圆滑（Catmull-Clark）；关闭则保持原来的硬边形状。
+- 面数增长很快，留意左下角的多边形数和电脑内存。
+> Ctrl+D
+
+== Tool:Geometry:Smt
+# 平滑细分（Smt）
+细分时是否平滑。硬表面模型想保持棱角时关闭，或配合折边（Crease）。
+
+== Tool:Geometry:Suv
+# 平滑 UV（Suv）
+细分时 UV 也跟着平滑。通常保持关闭，避免 UV 边界变形。
+
+== Tool:Geometry:ReUV
+# 重建 UV（ReUV）
+按最低级别的 UV 重新计算更高级别的 UV。
+
+== Tool:Geometry:s.Dynamic
+# 动态细分（Dynamic Subdiv）
+（2018+）不真正增加面数，只在显示和渲染时模拟细分效果，让低模看起来光滑，可随时关掉。硬表面建模时用来预览倒角效果。
+> 模型没有细分级别时，Shift+D 可以开关动态细分
+
+== Tool:Geometry:s.Apply
+# 应用（Apply，动态细分）
+把动态细分的效果转为真实的网格和细分级别。
+
+== Tool:Geometry:s.QGrid
+# QGrid（动态细分）
+动态细分时先做“平面细分”生成网格线，再平滑。QGrid 越高，边缘越锐利（倒角越窄）。
+
+== Tool:Geometry:s.Bevel; Tool:Geometry:s.Chamfer
+# 倒角 / 切角（动态细分 QGrid）
+控制 QGrid 在边缘生成的是圆角倒角（Bevel）还是平切角（Chamfer）。
+
+== Tool:Geometry:s.Coverage; Tool:Geometry:s.Constant
+# 覆盖 / 恒定（动态细分 QGrid）
+Coverage 控制 QGrid 倒角带的宽度；Constant 让倒角宽度不随面大小变化。
+
+== Tool:Geometry:s.FlatSubdiv
+# 平面细分（FlatSubdiv）
+动态细分时不平滑的细分次数，只增加线不改形状。
+
+== Tool:Geometry:s.SmoothSubdiv
+# 平滑细分（SmoothSubdiv）
+动态细分时平滑细分的次数，决定模型显示多光滑。
+
+== Tool:Geometry:s.Thickness
+# 厚度（Thickness，动态细分）
+给单面网格动态加厚，显示为有厚度的实体（例如面片做的衣服），不增加真实面数。
+
+== Tool:Geometry:s.Segments; Tool:Geometry:s.Offset; Tool:Geometry:s.Post SubDiv
+# 厚度分段 / 偏移 / 后细分
+控制动态厚度的分段数、厚度方向偏移，以及加厚是在平滑细分之前还是之后进行。
+
+== Tool:Geometry:s.MicroPoly; Tool:Geometry:s.MicroPoly On; Tool:Geometry:s.Fit; Tool:Geometry:s.Weld; Tool:Geometry:s.Scale; Tool:Geometry:s.Align; Tool:Geometry:s.Rot Z; Tool:Geometry:s.Rot X; Tool:Geometry:s.Prev; Tool:Geometry:s.Next
+# MicroPoly（微网格）
+用动态细分把每个面替换成一小块网格图案（例如布料编织、锁子甲），只在显示/渲染时生效。
+- 先在 MicroPoly 里选图案，再用 Fit、Scale、Align、旋转调整贴合方式；Prev/Next 切换图案。
+- 需要真实网格时，用 Apply 或「BPR 转几何体」。
+
+== Tool:Geometry:Edgeloop Masked Border
+# 遮罩边界加边循环（Edgeloop Masked Border）
+沿遮罩边界插入一圈边循环，同时会产生新的多边形组。常用来给衣服边缘、开口加结构线。
+
+== Tool:Geometry:Edge Loop
+# 加边循环（Edge Loop）
+沿“可见区域与隐藏区域的边界”插入边循环（需要先隐藏一部分）。
+- Crisp、Disp 控制新边的锐利度和偏移，Triangle 允许生成三角面。
+
+== Tool:Geometry:Crisp; Tool:Geometry:Disp; Tool:Geometry:Triangle
+# 边循环选项
+- Crisp：新边做成锐利（适合硬边）。
+- Disp：加边时把新环向外推出的量。
+- Triangle：允许在转角处生成三角面。
+
+== Tool:Geometry:GroupsLoops
+# 按组加边（GroupsLoops）
+沿所有多边形组边界插入边循环，让组边界的拓扑更整齐。配合 GPolish 可以把组边界拉顺。
+
+== Tool:Geometry:Loops
+# 循环数（Loops）
+GroupsLoops / Panel Loops 等操作插入的边循环数量。
+
+== Tool:Geometry:GPolish
+# 组抛光（GPolish）
+GroupsLoops 时同时把组边界线拉顺拉直。
+
+== Tool:Geometry:P.Panel Loops
+# 面板环（Panel Loops）
+把每个多边形组（或可见部分）做成有厚度、带倒角边的“面板”。硬表面装甲、机甲面板分块的常用功能。
+- 先用多边形组划分好面板，再点它。
+- Thickness 控制厚度，Bevel 控制边缘倒角，Polish 控制倒角圆滑度，Double 是否双面挤出。
+
+== Tool:Geometry:P.Loops; Tool:Geometry:P.Double; Tool:Geometry:P.Append; Tool:Geometry:P.Inner; Tool:Geometry:P.Thickness; Tool:Geometry:P.Polish; Tool:Geometry:P.Ignore Groups; Tool:Geometry:P.RegroupPanels; Tool:Geometry:P.RegroupLoops; Tool:Geometry:P.Bevel; Tool:Geometry:P.Elevation; Tool:Geometry:P.Bevel Profile
+# 面板环（Panel Loops）选项
+- Loops：边缘的循环数；Polish：边缘圆滑；Bevel：倒角大小；Elevation：面板高度偏向（100 向外，-100 向内）。
+- Thickness：面板厚度；Double：同时向两侧挤出；Inner：向内挤出。
+- Append：生成为新子工具而不改原网格；Ignore Groups：忽略组，整体做一个面板。
+- RegroupPanels / RegroupLoops：给新面板和新边重新分组，方便后续选择。
+- Bevel Profile：倒角截面曲线。
+
+== Tool:Geometry:D.Delete Loops; Tool:Geometry:D.Angle; Tool:Geometry:D.Aspect Ratio; Tool:Geometry:D.Align Loops; Tool:Geometry:D.Partial; Tool:Geometry:D.Groups
+# 删除循环（Delete Loops）
+自动删除“对形状没有贡献”的多余边循环，降低面数。
+- Angle：小于这个角度的边被视为多余；Aspect Ratio：限制删除后面的长宽比。
+- Align Loops：先把边循环拉直再删；Partial：允许删除不完整的循环；Groups：保留组边界。
+
+== Tool:Geometry:Crease
+# 折边（Crease）
+给可见区域的边界（或配合 CreaseAll 给全部边）打上折边标记。打了折边的边在细分时保持锐利，用于硬表面。
+- 先隐藏一部分只露出要折的区域再点 Crease，标记的是可见与隐藏之间的边。
+
+== Tool:Geometry:CreaseAll
+# 全部折边（CreaseAll）
+给可见网格中所有角度大于 CTolerance 的边打折边。
+
+== Tool:Geometry:CTolerance
+# 折边容差（CTolerance）
+CreaseAll 判断“需要折边”的最小角度。
+
+== Tool:Geometry:CreaseLvl
+# 折边级别（CreaseLvl）
+折边在前几次细分中保持锐利。比如 2 表示前两次细分保持锐利，之后开始变圆，得到小倒角效果。
+
+== Tool:Geometry:UnCrease; Tool:Geometry:UnCreaseAll
+# 取消折边
+UnCrease 取消可见边界的折边；UnCreaseAll 取消全部折边。
+
+== Tool:Geometry:Crease PG; Tool:Geometry:UnCrease PG
+# 按组折边 / 取消
+沿所有多边形组边界打折边（或取消）。硬表面模型分好组后一键加折边非常方便。
+
+== Tool:Geometry:B.Bevel; Tool:Geometry:B.PropWidth; Tool:Geometry:B.Resolution; Tool:Geometry:B.Bevel Width; Tool:Geometry:B.EdgeSharp
+# 倒角（Bevel）
+给打了折边（Crease）的边生成真实的倒角几何体。
+- Bevel Width 倒角宽度；Resolution 倒角分段；PropWidth 宽度按比例；EdgeSharp 边缘锐度。
+
+== Tool:Geometry:ShadowBox
+# 阴影盒（ShadowBox）
+开启一个三面投影盒：在三面墙上画遮罩，ZBrush 根据三视图投影“雕”出对应的三维形状。适合按三视图快速做硬表面零件或 Logo 块。
+- Res 控制精度；关闭 ShadowBox 后得到网格。
+
+== Tool:Geometry:Res
+# 分辨率（Res，ShadowBox）
+ShadowBox 生成网格的精度。越高投影出的形状越精确，面数也越多。
+
+== Tool:Geometry:Polish
+# 抛光（Polish，ShadowBox）
+ShadowBox 生成网格时的抛光平滑程度。
+
+== Tool:Geometry:DynaMesh
+# DynaMesh（动态网格）
+把当前子工具重建为分布均匀的网格（体素重建）。雕刻时把形状拉伸变形后，按住 Ctrl 在画布空白处拖一下即可重新 DynaMesh，网格重新变均匀。概念设计、起大形的核心工具。
+- Resolution 决定面数（越大越精细）。
+- 用 Insert 笔刷插入的部件会和主体融合；配合 Groups 可按组分开。
+- 背面朝外的插入物（Alt 插入）会做减法。
+! 会删除细分级别和 UV，网格拓扑完全改变；做细节前要先 ZRemesher 或者保持 DynaMesh 直到定稿。
+
+== Tool:Geometry:Resolution
+# 分辨率（Resolution，DynaMesh）
+DynaMesh 的精度。数值大约等于沿模型最长边的网格数量；越大保留的细节越多、面数也越多。
+
+== Tool:Geometry:Groups
+# 组（Groups，DynaMesh）
+DynaMesh 时按多边形组分开处理，不同组之间不会融合在一起。
+
+== Tool:Geometry:D.Polish
+# 抛光（Polish，DynaMesh）
+DynaMesh 重建时顺便抛光表面，让硬边、平面更平整干净。
+
+== Tool:Geometry:Blur
+# 模糊（Blur，DynaMesh）
+DynaMesh 时对形状做模糊，数值大会让细节变软。
+
+== Tool:Geometry:Project
+# 投射（Project，DynaMesh）
+DynaMesh 重建后把原来的细节投射回新网格，减少细节损失。
+
+== Tool:Geometry:Picker; Tool:Geometry:SubProjection
+# 拾取 / 子投射（DynaMesh）
+DynaMesh 投射相关选项：SubProjection 控制投射强度，减少新网格表面的粗糙度。
+
+== Tool:Geometry:Add; Tool:Geometry:Sub; Tool:Geometry:And
+# 加 / 减 / 交（DynaMesh 布尔）
+DynaMesh 下的旧式布尔：把当前子工具与下方子工具做并集（Add）、差集（Sub）或交集（And）后重新 DynaMesh。
+- 现在更推荐用「渲染 › 渲染布尔」的 Live Boolean。
+
+== Tool:Geometry:Create Shell; Tool:Geometry:Thickness
+# 创建外壳（Create Shell）
+把 DynaMesh 模型做成空心外壳，Thickness 设定壁厚。3D 打印省材料时使用（需要配合打孔放出内部树脂）。
+- 想留出排液孔/开口，可以先隐藏或遮罩该区域再操作（不同版本行为略有差异，先在副本上试）。
+
+== Tool:Geometry:Tessimate
+# Tessimate
+把网格重新三角化/四边化以适配当前形状（主要用于 Sculptris Pro 相关流程）。
+
+== Tool:Geometry:Tesselate; Tool:Geometry:Decimate; Tool:Geometry:Polygons Size
+# Tesselate / Decimate（Sculptris Pro 网格）
+按 Polygons Size 重新细化或简化网格，让三角面大小一致（Sculptris Pro 动态拓扑的配套工具）。
+
+== Tool:Geometry:ZRemesher
+# ZRemesher（自动重拓扑）
+自动计算一套整齐的四边面拓扑，替换当前网格。用于把 DynaMesh 或扫描网格变成适合细分雕刻、绑定、动画的低模。
+- Target Polygons Count 设定目标面数（单位是“千”，5 = 约 5000 面）。
+- 想引导走线：用 ZRemesherGuides 笔刷画引导曲线；用多边形组配合 KeepGroups 控制分区。
+- Polypaint 的颜色配合 Use Polypaint 可以控制局部密度（红色密、蓝色疏）。
+! 会删除细分级别和 UV，并改变拓扑。先复制一个子工具备份，之后用 ProjectAll 把细节投射回来。
+
+== Tool:Geometry:Legacy (2018)
+# 旧版算法（Legacy 2018）
+使用 2018 版的 ZRemesher 算法。新版结果不理想时可以试试。
+
+== Tool:Geometry:FreezeBorder
+# 冻结边界（FreezeBorder）
+ZRemesher 时保持开放边界上的点数和位置不变。拼接多块网格时很重要。
+
+== Tool:Geometry:FreezeGroups
+# 冻结组（FreezeGroups）
+ZRemesher 时保持多边形组边界不变，各组分别重拓扑。
+
+== Tool:Geometry:SmoothGroups
+# 平滑组（SmoothGroups）
+ZRemesher 时让多边形组边界线更顺滑。
+
+== Tool:Geometry:KeepGroups
+# 保留组（KeepGroups）
+ZRemesher 时沿多边形组边界走线，并保留组。用组来规划拓扑走向的常用开关。
+
+== Tool:Geometry:KeepCreases
+# 保留折边（KeepCreases）
+ZRemesher 时沿折边走线，并在结果中保留折边。
+
+== Tool:Geometry:DetectEdges
+# 检测边缘（DetectEdges）
+ZRemesher 时自动检测硬边、锐角，并让边循环沿这些边走。硬表面模型建议开启。
+
+== Tool:Geometry:Target Polygons Count
+# 目标面数（Target Polygons Count）
+ZRemesher 的目标面数，单位是千。实际结果会有偏差。
+
+== Tool:Geometry:Half; Tool:Geometry:Same; Tool:Geometry:Double
+# 减半 / 相同 / 加倍
+快速把 ZRemesher 目标面数设为当前面数的一半、相同或两倍。
+
+== Tool:Geometry:Adapt; Tool:Geometry:AdaptiveSize
+# 自适应（Adapt / AdaptiveSize）
+允许 ZRemesher 在细节多的地方用小面、平坦处用大面。AdaptiveSize 越大，疏密差别越大；想要均匀网格就关掉 Adapt。
+
+== Tool:Geometry:Curves Strength
+# 曲线强度（Curves Strength）
+用 ZRemesherGuides 笔刷画的引导曲线对走线影响有多强。
+
+== Tool:Geometry:Use Polypaint; Tool:Geometry:ColorDensity
+# 使用多边形绘制（密度控制）
+用多边形绘制的颜色控制 ZRemesher 的局部密度：红色区域更密，蓝色更疏，白色正常。ColorDensity 控制倍数。
+
+== Tool:Geometry:Copy
+# 复制网格（Copy）
+把当前子工具的网格复制到剪贴板，配合 Paste Append / Paste Replace 使用。
+
+== Tool:Geometry:Paste Append
+# 粘贴追加（Paste Append）
+把复制的网格追加进当前子工具（合成一块网格）。
+
+== Tool:Geometry:Paste Replace
+# 粘贴替换（Paste Replace）
+用复制的网格替换当前子工具的网格。
+
+== Tool:Geometry:Mirror And Weld
+# 镜像并焊接（Mirror And Weld）
+把模型一侧镜像到另一侧并焊接中线，得到完全对称的模型。
+- 镜像方向按「变形 › 镜像」里的 X/Y/Z 轴设置，正方向一侧覆盖负方向一侧。
+- 模型要先摆在世界中心，对称轴附近的点要落在 0 平面上，否则中线会出现缝或褶皱。
+
+== Tool:Geometry:Del Hidden
+# 删除隐藏（Del Hidden）
+永久删除当前被隐藏的多边形。
+- 先用 Ctrl+Shift 选择只显示要保留的部分，再点它。
+! 要求没有细分级别；不可撤销。
+
+== Tool:Geometry:Insert Mesh
+# 插入网格（Insert Mesh）
+把另一个工具的网格插入到当前子工具里（作为同一块网格的一部分）。
+
+== Tool:Geometry:WeldPoints; Tool:Geometry:WeldDist
+# 焊接点（WeldPoints）
+把距离小于 WeldDist 的重合点焊接在一起。修复导入后网格裂开、接缝不闭合的问题。
+
+== Tool:Geometry:MeshFromBrush
+# 从笔刷生成网格（MeshFromBrush）
+把当前 InsertMesh 笔刷里的网格取出来变成子工具，方便修改后再做回笔刷。
+
+== Tool:Geometry:Close Holes
+# 封闭孔洞（Close Holes）
+自动封闭网格上所有的开口（边界）。3D 打印前常用。
+- 大孔会被封成一个大面，可能需要再 DynaMesh 或 ZRemesher 整理。
+! 要求没有细分级别。
+
+== Tool:Geometry:Grid Divide; Tool:Geometry:GD Segments
+# 网格细分（Grid Divide）
+把每个多边形按网格均匀细分成 GD Segments × GD Segments 份，不改变形状。
+
+== Tool:Geometry:Optimize Points Order
+# 优化点顺序（Optimize Points Order）
+重新排列顶点顺序以提高显示和处理效率。不改变形状，但会改变点序号（依赖点序的流程如形变目标、外部 blendshape 要注意）。
+
+== Tool:Geometry:Unweld Groups Border; Tool:Geometry:Unweld All
+# 断开组边界 / 断开全部
+沿多边形组边界把网格断开（点不再共享），或把所有面全部断开。
+
+== Tool:Geometry:Delete By Symmetry
+# 按对称删除（Delete By Symmetry）
+删除模型对称轴负方向一侧的面，只保留一半。做好一半后配合 Mirror And Weld 使用。
+
+== Tool:Geometry:Equalize Surface Area
+# 均衡表面面积（Equalize Surface Area）
+让网格各处的面大小更加一致，减少拉伸。
+
+== Tool:Geometry:Home Stage; Tool:Geometry:Target Stage
+# 起始舞台 / 目标舞台
+（2021+ 舞台功能）为同一模型保存两套姿态：Home Stage（例如 T-Pose）和 Target Stage（摆好的姿势），可以来回切换并在两种状态下分别修改。
+
+== Tool:Geometry:XYZ Size; Tool:Geometry:X Size; Tool:Geometry:Y Size; Tool:Geometry:Z Size
+# 尺寸（Size）
+显示并修改当前子工具的实际尺寸（单位见「首选项 › 导入导出」或 Scale Master 插件）。改 X/Y/Z Size 可以精确缩放。
+- XYZ Size 打开时三个方向等比例缩放。
+- 3D 打印定尺寸时很常用。
+
+== Tool:Geometry:Check Mesh Integrity
+# 检查网格完整性（Check Mesh Integrity）
+检查网格是否有错误（非流形边、重复面、坏点等）。弹出结果后可以用 Fix Mesh 自动修复。
+
+== Tool:Geometry:Fix Mesh
+# 修复网格（Fix Mesh）
+修复 Check Mesh Integrity 发现的错误。
+
+== Tool:Geometry HD:*
+# 几何体 HD（HD Geometry）
+可以把模型细分到上亿面，但只在“局部区域”加载 HD 细节来雕刻，适合超高精度细节。
+- 先 DivideHD 增加 HD 级别；鼠标悬停在区域上按 A 进入 HD 雕刻该区域。
+
+== Tool:Geometry HD:DivideHD
+# 细分 HD（DivideHD）
+增加一个 HD 细分级别（不占用常规显示内存）。
+
+== Tool:Geometry HD:Sculpt HD; Tool:Geometry HD:SculptHD Subdiv; Tool:Geometry HD:RadialRgn
+# 雕刻 HD
+Sculpt HD 开关 HD 雕刻模式；RadialRgn 决定进入 HD 时加载的区域半径。
