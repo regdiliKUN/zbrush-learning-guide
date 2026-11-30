@@ -52,6 +52,7 @@ Write-Host "已安装到 $dst"
 $done = 0
 foreach ($z in (Find-ZBrush)) {
   $plug = Join-Path $z 'ZStartup\ZPlugs64'
+  if (-not (Test-Path $plug)) { $plug = Join-Path $z 'ZData\ZPlugs64' }   # ZBrush 2026 起插件目录改到 ZData
   if (-not (Test-Path $plug)) { continue }
   $ver = '2025'
   if ($z -match '20(1\d|2[0-4])') { $ver = '2022' }
@@ -62,10 +63,10 @@ foreach ($z in (Find-ZBrush)) {
 }
 if ($done -eq 0) {
   Write-Host '没有自动找到 ZBrush。请把 ZBrush 安装目录拖到 install.bat 上再运行一次，' -ForegroundColor Yellow
-  Write-Host '或者手动把 build\2025\ZBGuide.txt 复制到 ZBrush 安装目录\ZStartup\ZPlugs64\' -ForegroundColor Yellow
+  Write-Host '或者手动把 build\2025\ZBGuide.txt 复制到 ZBrush 安装目录\ZStartup\ZPlugs64\（2026 是 ZData\ZPlugs64\）' -ForegroundColor Yellow
 }
 Write-Host ''
 Write-Host '最后一步（每个 ZBrush 版本只需一次）：' -ForegroundColor Cyan
-Write-Host '  打开 ZBrush → Z脚本(ZScript) → 打开(Load) → 选择 ZStartup\ZPlugs64\ZBGuide.txt'
+Write-Host '  打开 ZBrush → Z脚本(ZScript) → 打开(Load) → 选择 ZStartup\ZPlugs64\ZBGuide.txt（2026 是 ZData\ZPlugs64\ZBGuide.txt）'
 Write-Host '  之后 Z插件 菜单里就有「学习指南」，以后启动 ZBrush 会自动加载。'
 Write-Host '  用法：鼠标停在任意按钮上，按 Shift+Q。'

@@ -128,6 +128,23 @@ static class Program
         try { if (File.Exists(p)) File.Delete(p); } catch { }
     }
 
+    // "ZBrush", or a renamed copy such as "ZBrush 2024"
+    public static bool IsZBrush(string processName)
+    {
+        return processName != null && processName.StartsWith("ZBrush", StringComparison.OrdinalIgnoreCase);
+    }
+
+    public static bool ZBrushRunning()
+    {
+        foreach (Process p in Process.GetProcesses())
+        {
+            bool z = IsZBrush(p.ProcessName);
+            p.Dispose();
+            if (z) return true;
+        }
+        return false;
+    }
+
     public static void Log(string s)
     {
         try { File.AppendAllText(Path.Combine(Base, "log.txt"), DateTime.Now.ToString("s") + " " + s + "\r\n"); } catch { }
@@ -407,7 +424,7 @@ class TipForm : Form
                 if (testPath == null)
                 {
                     if (!File.Exists(Path.Combine(Program.Base, "alive.flag"))) WriteAlive(true);
-                    if (Process.GetProcessesByName("ZBrush").Length == 0) noZBrush++; else noZBrush = 0;
+                    if (!Program.ZBrushRunning()) noZBrush++; else noZBrush = 0;
                     if (noZBrush >= 3) { Close(); return; }
                 }
             }
@@ -462,7 +479,7 @@ class TipForm : Form
         {
             uint pid;
             GetWindowThreadProcessId(GetForegroundWindow(), out pid);
-            try { lostFocus = !Process.GetProcessById((int)pid).ProcessName.Equals("ZBrush", StringComparison.OrdinalIgnoreCase); }
+            try { lostFocus = !Program.IsZBrush(Process.GetProcessById((int)pid).ProcessName); }
             catch { lostFocus = false; }
         }
         if (away || clickNow || esc || timeout || lostFocus)
@@ -875,10 +892,37 @@ static class Hotkeys
                 int c;
                 if (p.Length >= 2 && int.TryParse(p[0], out c) && c > 0) AddUse(d, c, p[1]);
             }
+        // ZBrush 2022-2025: user hotkeys under Public\Documents\ZBrushData<ver>
         foreach (string ver in new string[] { "2022", "2023", "2024", "2025", "2026" })
+            AddFile(d, @"C:\Users\Public\Documents\ZBrushData" + ver + @"\ZStartup\Hotkeys\StartupHotkeys.txt", "ZBrush " + ver + " 已存快捷键");
+        // ZBrush 2026: user hotkeys under %APPDATA%\Maxon\<install name>_<id>\ZStartup\HotKeys, and the
+        // defaults in <install>\ZData\HotKeys (installpath.txt in the same Maxon folder names it)
+        try
         {
-            string uf = @"C:\Users\Public\Documents\ZBrushData" + ver + @"\ZStartup\Hotkeys\StartupHotkeys.txt";
-            if (!File.Exists(uf)) continue;
+            string maxon = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Maxon");
+            if (Directory.Exists(maxon))
+                foreach (string dir in Directory.GetDirectories(maxon))
+                {
+                    string name = Path.GetFileName(dir);
+                    int us = name.LastIndexOf('_');
+                    if (us > 0) name = name.Substring(0, us);
+                    AddFile(d, Path.Combine(dir, @"ZStartup\HotKeys\StartupHotkeys.txt"), name + " 已存快捷键");
+                    string ip = Path.Combine(dir, "installpath.txt");
+                    if (!File.Exists(ip)) continue;
+                    string inst = File.ReadAllText(ip).Trim();
+                    if (inst.Length > 0)
+                        AddFile(d, Path.Combine(inst, @"ZData\HotKeys\StartupHotkeys.txt"), name + " 默认快捷键");
+                }
+        }
+        catch { }
+        return d;
+    }
+
+    static void AddFile(Dictionary<int, List<string>> d, string uf, string label)
+    {
+        try
+        {
+            if (!File.Exists(uf)) return;
             foreach (string l in File.ReadAllLines(uf, Encoding.UTF8))
             {
                 string t = l.Trim();
@@ -891,10 +935,10 @@ static class Hotkeys
                 string path = t.Substring(1, comma - 1);
                 if (path.IndexOf("ZBGUIDE", StringComparison.OrdinalIgnoreCase) >= 0 || path.IndexOf("学习指南", StringComparison.Ordinal) >= 0) continue;
                 if (c > 65535) continue;  // "Popup+key" entries only work inside a popup
-                AddUse(d, c, path + "（ZBrush " + ver + " 已存快捷键）");
+                AddUse(d, c, path + "（" + label + "）");
             }
         }
-        return d;
+        catch { }
     }
 
     static void AddUse(Dictionary<int, List<string>> d, int c, string p)
@@ -910,6 +954,13 @@ static class Hotkeys
 // letter hotkey. A low-level keyboard hook sees the key before the IME: when ZBrush is in front
 // and the user's hotkey chord is pressed, the key is swallowed and the internal chord
 // Ctrl+Alt+Shift+K (the plugin button's real hotkey; IMEs pass Ctrl combos) is sent instead.
+//
+// Windows silently REMOVES a low-level hook whose callback does not return within
+// LowLevelHooksTimeout (a few hundred ms by default). The hook used to live on the tooltip's UI
+// thread, which is busy for a moment while the first tooltip loads the knowledge base and
+// renders; keys released in that moment timed the hook out, and every later Shift+Q did nothing
+// ("only works once"). So the hook now runs on its own thread that does nothing else, the
+// callback never touches the disk, and a watchdog re-installs the hook every 2 seconds.
 static class KeyHook
 {
     delegate IntPtr LLProc(int nCode, IntPtr wParam, IntPtr lParam);
@@ -920,7 +971,8 @@ static class KeyHook
     [StructLayout(LayoutKind.Sequential)]
     struct INPUT { public uint type; public KEYBDINPUT ki; public long pad; }
 
-    [DllImport("user32.dll")] static extern IntPtr SetWindowsHookEx(int id, LLProc fn, IntPtr mod, uint tid);
+    [DllImport("user32.dll", SetLastError = true)] static extern IntPtr SetWindowsHookEx(int id, LLProc fn, IntPtr mod, uint tid);
+    [DllImport("user32.dll")] static extern bool UnhookWindowsHookEx(IntPtr h);
     [DllImport("user32.dll")] static extern IntPtr CallNextHookEx(IntPtr h, int n, IntPtr w, IntPtr l);
     [DllImport("kernel32.dll")] static extern IntPtr GetModuleHandle(string name);
     [DllImport("user32.dll")] static extern short GetAsyncKeyState(int vKey);
@@ -928,48 +980,83 @@ static class KeyHook
     [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint pid);
     [DllImport("user32.dll")] static extern uint SendInput(uint n, INPUT[] inputs, int size);
     [DllImport("user32.dll")] static extern uint MapVirtualKey(uint code, uint type);
-    [DllImport("user32.dll")] static extern IntPtr SendMessage(IntPtr h, uint m, IntPtr w, IntPtr l);
-    [DllImport("imm32.dll")] static extern IntPtr ImmGetDefaultIMEWnd(IntPtr h);
+    [DllImport("user32.dll")] static extern bool SetCursorPos(int x, int y);
 
     static readonly IntPtr Mine = (IntPtr)0x5A424755;  // dwExtraInfo tag of re-sent keys
     static LLProc proc;          // keep the delegate alive
     static readonly bool debug = File.Exists(Path.Combine(Program.Base, "debug_snap.flag"));
     static IntPtr hook;
-    static Form owner;
-    static int code = Hotkeys.Default;
+    static Control invoker;      // lives on the hook thread; defers work out of the callback
+    static volatile int code = Hotkeys.Default;
     static DateTime codeStamp = DateTime.MinValue;
     static bool swallowUp;
-    static readonly System.Windows.Forms.Timer release = new System.Windows.Forms.Timer();
+    static System.Windows.Forms.Timer release, nudge, watchdog;
     static INPUT[] pendingUp;
-    static readonly System.Windows.Forms.Timer nudge = new System.Windows.Forms.Timer();
     static Point nudgeBack;
-    [DllImport("user32.dll")] static extern bool SetCursorPos(int x, int y);
+    static uint frontPid;
+    static bool frontIsZBrush;
 
     public static void Install(Form f)
     {
-        owner = f;
-        proc = Hook;
-        hook = SetWindowsHookEx(13 /*WH_KEYBOARD_LL*/, proc, GetModuleHandle(null), 0);
-        if (hook == IntPtr.Zero) Program.Log("keyboard hook failed");
-        release.Interval = 300;
-        release.Tick += delegate
+        Thread t = new Thread(Run);
+        t.IsBackground = true;
+        t.Name = "ZBGuide key hook";
+        t.SetApartmentState(ApartmentState.STA);
+        t.Start();
+    }
+
+    static void Run()
+    {
+        try
         {
-            release.Stop();
-            if (pendingUp != null) SendInput((uint)pendingUp.Length, pendingUp, Marshal.SizeOf(typeof(INPUT)));
-            pendingUp = null;
-            // The plugin may still be waiting (the key-up can come before its Sleep starts, or wake it
-            // without an interface item). A tiny mouse move wakes it with the item under the mouse.
-            Point p = Cursor.Position;
-            nudgeBack = p;
-            SetCursorPos(p.X + 2, p.Y);
-            nudge.Start();
-        };
-        nudge.Interval = 40;
-        nudge.Tick += delegate
-        {
-            nudge.Stop();
-            SetCursorPos(nudgeBack.X, nudgeBack.Y);
-        };
+            invoker = new Control();
+            IntPtr unused = invoker.Handle;   // create the window now, on this thread
+            ReloadCode();
+            proc = Hook;
+            Rehook();
+
+            release = new System.Windows.Forms.Timer();
+            release.Interval = 300;
+            release.Tick += delegate
+            {
+                release.Stop();
+                if (pendingUp != null) SendInput((uint)pendingUp.Length, pendingUp, Marshal.SizeOf(typeof(INPUT)));
+                pendingUp = null;
+                // The plugin may still be waiting (the key-up can come before its Sleep starts, or wake it
+                // without an interface item). A tiny mouse move wakes it with the item under the mouse.
+                Point p = Cursor.Position;
+                nudgeBack = p;
+                SetCursorPos(p.X + 2, p.Y);
+                nudge.Start();
+            };
+            nudge = new System.Windows.Forms.Timer();
+            nudge.Interval = 40;
+            nudge.Tick += delegate
+            {
+                nudge.Stop();
+                SetCursorPos(nudgeBack.X, nudgeBack.Y);
+            };
+            watchdog = new System.Windows.Forms.Timer();
+            watchdog.Interval = 2000;
+            watchdog.Tick += delegate
+            {
+                ReloadCode();
+                // re-install unless a chord is in flight: Windows may have dropped the hook
+                if (!swallowUp && pendingUp == null) Rehook();
+            };
+            watchdog.Start();
+            Application.Run();
+        }
+        catch (Exception e) { Program.Log("key hook thread: " + e); }
+    }
+
+    static void Rehook()
+    {
+        IntPtr h = SetWindowsHookEx(13 /*WH_KEYBOARD_LL*/, proc, GetModuleHandle(null), 0);
+        if (h == IntPtr.Zero) { Program.Log("keyboard hook failed: " + Marshal.GetLastWin32Error()); return; }
+        IntPtr old = hook;
+        hook = h;
+        if (old != IntPtr.Zero) UnhookWindowsHookEx(old);
     }
 
     static void ReloadCode()
@@ -999,12 +1086,18 @@ static class KeyHook
         return 0;
     }
 
+    // the process name is looked up only when the foreground process changes
     static bool ZBrushInFront()
     {
         uint pid;
         GetWindowThreadProcessId(GetForegroundWindow(), out pid);
-        try { return Process.GetProcessById((int)pid).ProcessName.Equals("ZBrush", StringComparison.OrdinalIgnoreCase); }
-        catch { return false; }
+        if (pid != frontPid)
+        {
+            frontPid = pid;
+            try { frontIsZBrush = Program.IsZBrush(Process.GetProcessById((int)pid).ProcessName); }
+            catch { frontIsZBrush = false; }
+        }
+        return frontIsZBrush;
     }
 
     static bool Down(int vk) { return (GetAsyncKeyState(vk) & 0x8000) != 0; }
@@ -1019,25 +1112,27 @@ static class KeyHook
             bool keyDown = msg == 0x100 || msg == 0x104;
             bool keyUp = msg == 0x101 || msg == 0x105;
             if (keyDown && debug)
-                Program.Log("key vk=" + k.vk + " flags=" + k.flags + " extra=" + k.extra + " shift=" + Down(0x10) + " ctrl=" + Down(0x11) + " alt=" + Down(0x12) + " code=" + code + " front=" + ZBrushInFront());
+            {
+                string line = "key vk=" + k.vk + " flags=" + k.flags + " extra=" + k.extra + " shift=" + Down(0x10) + " ctrl=" + Down(0x11) + " alt=" + Down(0x12) + " code=" + code + " front=" + ZBrushInFront();
+                invoker.BeginInvoke(new MethodInvoker(delegate { Program.Log(line); }));
+            }
             if (!injected)
             {
-                ReloadCode();
-                int vk = VkOf(code);
+                int c = code;
+                int vk = VkOf(c);
                 if (vk != 0 && k.vk == vk)
                 {
                     if (keyUp && swallowUp) { swallowUp = false; return (IntPtr)1; }
                     if (keyDown
-                        && Down(0x10) == ((code & 256) != 0)
-                        && Down(0x11) == ((code & 512) != 0)
-                        && Down(0x12) == ((code & 1024) != 0)
+                        && Down(0x10) == ((c & 256) != 0)
+                        && Down(0x11) == ((c & 512) != 0)
+                        && Down(0x12) == ((c & 1024) != 0)
                         && ZBrushInFront())
                     {
                         if (!swallowUp)   // ignore auto-repeat while the key is held
                         {
                             swallowUp = true;
-                            int v = vk;
-                            owner.BeginInvoke(new MethodInvoker(delegate { Resend(v); }));
+                            invoker.BeginInvoke(new MethodInvoker(Resend));
                         }
                         return (IntPtr)1;
                     }
@@ -1060,7 +1155,7 @@ static class KeyHook
 
     public const int Internal = 1899;   // Ctrl+Alt+Shift+K: the plugin button's real ZBrush hotkey
 
-    static void Resend(int vk)
+    static void Resend()
     {
         // Send the internal chord: IMEs do not process Ctrl combinations, so ZBrush always gets it.
         // Pressing extra keys also stops the IME from treating the user's Shift tap as "switch 中/英".

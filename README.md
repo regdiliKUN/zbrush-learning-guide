@@ -21,13 +21,13 @@ ZBrush 自带的按钮提示通常只有一句话，比如「移动经过编辑�
 - **可改快捷键**：「设置快捷键」窗口直接按组合键，自动检查是否和 ZBrush 自带快捷键、你保存过的快捷键冲突。
 - **知识库可自己改**：说明是普通文本文件，改完立即生效，格式见 [`kb/00_格式说明.txt`](kb/00_格式说明.txt)。
 
-支持 **ZBrush 2022 / 2025（Windows）**。不需要 Python 或其他运行库（用到的 .NET Framework 4 是 Windows 10/11 自带的）。
+支持 **ZBrush 2022 / 2024 / 2025 / 2026（Windows）**。不需要 Python 或其他运行库（用到的 .NET Framework 4 是 Windows 10/11 自带的）。
 
 ## 安装
 
 1. 到 [Releases](../../releases) 下载最新的 `ZBGuide-*.zip` 并解压（或者克隆本仓库，安装时会自动编译提示窗程序）。
-2. **关闭 ZBrush**，双击 `install.bat`。它会把程序和知识库装到 `C:\ZBGuide`，并把插件放进自动找到的每个 ZBrush 的 `ZStartup\ZPlugs64`。找不到时，把 ZBrush 安装目录拖到 `install.bat` 上再运行。
-3. 每个 ZBrush 版本只需做一次：打开 ZBrush → **Z脚本 › 打开（Load）** → 选择 `ZStartup\ZPlugs64\ZBGuide.txt`。之后每次启动 ZBrush 都会自动加载。
+2. **关闭 ZBrush**，双击 `install.bat`。它会把程序和知识库装到 `C:\ZBGuide`，并把插件放进自动找到的每个 ZBrush 的 `ZStartup\ZPlugs64`（ZBrush 2026 是 `ZData\ZPlugs64`）。找不到时，把 ZBrush 安装目录拖到 `install.bat` 上再运行。
+3. 每个 ZBrush 版本只需做一次：打开 ZBrush → **Z脚本 › 打开（Load）** → 选择 `ZStartup\ZPlugs64\ZBGuide.txt`（ZBrush 2026 是 `ZData\ZPlugs64\ZBGuide.txt`）。之后每次启动 ZBrush 都会自动加载。
 
 卸载：双击 `uninstall.bat`，再按需删除 `C:\ZBGuide`。
 

@@ -25,8 +25,10 @@ function Find-ZBrush {
 Get-Process ZBGuide -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
 foreach ($z in (Find-ZBrush)) {
   foreach ($f in 'ZBGuide.txt','ZBGuide.zsc') {
-    $p = Join-Path $z "ZStartup\ZPlugs64\$f"
-    if (Test-Path $p) { Remove-Item $p -Force; Write-Host "已删除 $p" }
+    foreach ($d in 'ZStartup\ZPlugs64','ZData\ZPlugs64') {
+      $p = Join-Path $z "$d\$f"
+      if (Test-Path $p) { Remove-Item $p -Force; Write-Host "已删除 $p" }
+    }
   }
 }
 Write-Host 'C:\ZBGuide 里有你可能修改过的知识库，没有自动删除；不需要的话请手动删除这个文件夹。'
