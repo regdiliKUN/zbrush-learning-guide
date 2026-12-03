@@ -11,6 +11,11 @@ ZBrush 自带的按钮提示通常只有一句话，比如「移动经过编辑�
 | ![DynaMesh](docs/images/Tool_Geometry_DynaMesh.png) | ![ZRemesher](docs/images/Tool_Geometry_ZRemesher.png) |
 | ![提取](docs/images/Tool_SubTool_Extract.png) | ![按凹陷遮罩](docs/images/Tool_Masking_Mask_By_Cavity.png) |
 
+<!-- GIF 占位 / GIF placeholder：录好后放到 docs/demo.gif，删掉下一行首尾的注释符号即可显示 -->
+<!-- <p align="center"><img src="docs/demo.gif" width="720" alt="demo"></p> -->
+
+> 觉得好用的话，点个 ⭐ Star 支持一下 · If you find it useful, please give it a ⭐ Star!
+
 ## 功能
 
 - **悬停 + 快捷键**：鼠标停在按钮、滑条、笔刷图标上按 Shift+Q，旁边弹出说明窗口；移开鼠标、点击或按 Esc 关闭。不抢 ZBrush 的焦点。
