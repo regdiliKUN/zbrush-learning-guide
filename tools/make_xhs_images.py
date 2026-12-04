@@ -69,7 +69,7 @@ d.rounded_rectangle([70, 510, 600, 580], radius=12, fill=(60, 60, 64))
 d.text((95, 520), '移动经过编辑的对象', font=font(36), fill=TEXT)
 d.text((70, 625), '装上插件后：', font=font(38), fill=MUTE)
 paste_fit(im, img('Transform_Move_Edit.png'), 940, 70, 680)
-center(d, 1300, '免费开源 · 支持 ZBrush 2022 / 2025', font(40), MUTE)
+center(d, 1300, '免费开源 · 支持 ZBrush 2022 / 2024 / 2025 / 2026', font(40), MUTE)
 im.save(os.path.join(out, '1_封面.png'))
 
 # 2、3 示例
@@ -110,7 +110,7 @@ im, d = canvas()
 center(d, 70, '安装和使用', font(68, True), TEXT)
 steps = [
     ('1', '解压后关闭 ZBrush，双击 install.bat，自动装到电脑上的 ZBrush'),
-    ('2', '打开 ZBrush，Z脚本 → 打开，选 ZBGuide.txt 加载一次，以后自动加载'),
+    ('2', '打开 ZBrush，Z脚本 → 打开，选 zz_ZBGuide.txt 加载一次，以后自动加载'),
     ('3', '鼠标停在想了解的按钮上，按 Shift+Q'),
     ('4', '移开鼠标、点击或按 Esc 关闭说明'),
 ]
