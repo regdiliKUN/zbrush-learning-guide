@@ -22,9 +22,52 @@ function Find-ZBrush {
   return $list | Select-Object -Unique
 }
 
+
+# ZBrush 2022 drops a hotkey that a plugin sets with ISetHotkey whenever you enter Edit mode or switch
+# tools (it reloads its hotkey table). A line in ZBrush's own startup hotkey file keeps it bound.
+# Only existing files are changed: the install folder's one and, if present, the user-level one
+# (ZBrush reads the user-level file instead when it exists).
+$zbgLine = '[ZPLUGIN:学习指南:查看说明,1899] // ZBGuide (Ctrl+Alt+Shift+K, sent by C:/ZBGuide/ZBGuide.exe)'
+function Get-HotkeyFiles([string]$z) {
+  $files = @()
+  foreach ($d in 'ZStartup\HotKeys','ZData\HotKeys') {
+    $p = Join-Path $z "$d\StartupHotkeys.txt"
+    if (Test-Path $p) { $files += $p }
+  }
+  $name = Split-Path $z -Leaf
+  if ($name -match '20(\d\d)') {
+    $p = "$env:PUBLIC\Documents\ZBrushData20$($Matches[1])\ZStartup\Hotkeys\StartupHotkeys.txt"
+    if (Test-Path $p) { $files += $p }
+  }
+  # ZBrush 2026+: per-user folder %APPDATA%\Maxon\<install folder name>_<hash>
+  Get-ChildItem "$env:APPDATA\Maxon" -Directory -Filter "$($name)_*" -ErrorAction SilentlyContinue | ForEach-Object {
+    $p = Join-Path $_.FullName 'ZStartup\HotKeys\StartupHotkeys.txt'
+    if (Test-Path $p) { $files += $p }
+  }
+  return $files | Select-Object -Unique
+}
+function Set-ZbgHotkey([string]$z, [bool]$add) {
+  $utf8 = New-Object System.Text.UTF8Encoding $false
+  foreach ($f in (Get-HotkeyFiles $z)) {
+    $lines = [System.Collections.Generic.List[string]]([IO.File]::ReadAllLines($f, $utf8))
+    $had = @($lines | Where-Object { $_ -like '*:学习指南:查看说明,*' }).Count -gt 0
+    if ($add -and -not $had) {
+      if (-not (Test-Path "$f.bak_zbguide")) { Copy-Item $f "$f.bak_zbguide" }
+      $lines.Insert([Math]::Min(1, $lines.Count), $zbgLine)
+    } elseif (-not $add -and $had) {
+      $lines = [System.Collections.Generic.List[string]]($lines | Where-Object { $_ -notlike '*:学习指南:查看说明,*' })
+    } else { continue }
+    [IO.File]::WriteAllText($f, (($lines -join "`r`n") + "`r`n"), $utf8)
+    if ($add) { Write-Host "  已在 ZBrush 热键文件加入学习指南快捷键：$f" } else { Write-Host "  已从 ZBrush 热键文件移除学习指南快捷键：$f" }
+  }
+}
+
 Get-Process ZBGuide -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+# a force-stopped helper leaves alive.flag behind; the plugin would then never start it again
+Remove-Item "C:\ZBGuide\alive.flag" -Force -ErrorAction SilentlyContinue
 foreach ($z in (Find-ZBrush)) {
-  foreach ($f in 'ZBGuide.txt','ZBGuide.zsc') {
+  Set-ZbgHotkey $z $false
+  foreach ($f in 'zz_ZBGuide.txt','zz_ZBGuide.zsc','ZBGuide.txt','ZBGuide.zsc') {
     foreach ($d in 'ZStartup\ZPlugs64','ZData\ZPlugs64') {
       $p = Join-Path $z "$d\$f"
       if (Test-Path $p) { Remove-Item $p -Force; Write-Host "已删除 $p" }

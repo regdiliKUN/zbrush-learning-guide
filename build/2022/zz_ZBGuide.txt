@@ -211,6 +211,7 @@
     ,
       [VarSet,ZGARG,"start"][RoutineCall,ZGRun]
     ]
+    // (2022 build: no context kick - in 2022 Edit mode it stops the hotkey after one use)
   ]
 ]
 
