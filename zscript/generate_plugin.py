@@ -23,7 +23,7 @@ How it works
   (hotkey.txt, default Shift+Q) into Ctrl+Alt+Shift+K while ZBrush is in front.
 
 Run:    python zscript/generate_plugin.py
-Output: build/2025/ZBGuide.txt, build/2022/ZBGuide.txt
+Output: build/2025/zz_ZBGuide.txt, build/2022/zz_ZBGuide.txt
 """
 import os
 
@@ -159,9 +159,27 @@ BODY = r"""
     ,
       [VarSet,ZGARG,"start"][RoutineCall,ZGRun]
     ]
+    __KICK__
   ]
 ]
 """
+
+KICK = r"""// ZBrush 2025+: in the ZScript context a plugin gets at startup, the button runs once and then
+    // never again ("works only once"); after ZBrush has run another ZScript and reloads this plugin
+    // for the next press, it works every time. Loading an empty script ends this context, so every
+    // press starts from a fresh one. One file per ZBrush version: ZBrush compiles it to a .zsc next
+    // to it, and an older ZBrush stops with a modal "VERSION NUMBER ERROR" on a newer one's .zsc.
+    [VarSet,ZGFILE,[StrMerge,#ZGBASE,"kick_",[ZBrushInfo,0],".txt"]]
+    [If,[FileExists,#ZGFILE],,
+      [VarSet,ZGTXT,[StrMerge,[StrFromAsc,91],"VarDef",[StrFromAsc,44],"ZGKICK",[StrFromAsc,44],"0",[StrFromAsc,93]]][RoutineCall,ZGWriteTxt]
+    ]
+    [If,[FileExists,#ZGFILE],
+      [FileNameSetNext,#ZGFILE][IPress,"ZScript:Load"]
+    ]"""
+
+# file name: sorts after every other plugin (e.g. ZCY), whose startup hotkey table would otherwise
+# replace this plugin's hotkey binding
+FILE = "zz_ZBGuide.txt"
 
 
 def build(ver):
@@ -179,7 +197,7 @@ def build(ver):
     w('[VarSet,ZGBASE,"%s"]' % BASE)
     for k, v in TEXT.items():
         out.extend(strmerge_chain(k, v))
-    w(BODY)
+    w(BODY.replace("__KICK__", KICK if ver == "2025" else "// (2022 build: no context kick - in 2022 Edit mode it stops the hotkey after one use)"))
     w('[VarSet,ZGPAL,[StrMerge,"ZPlugin:",#L_PAL]]')
     w('[VarSet,ZGSW,[StrMerge,#ZGPAL,":",#L_SW]]')
     w('[VarSet,ZGBTN,[StrMerge,#ZGPAL,":",#L_SHOW]]')
@@ -228,9 +246,9 @@ def main():
         os.makedirs(d, exist_ok=True)
         src = build(ver)
         src.encode("ascii")
-        with open(os.path.join(d, "ZBGuide.txt"), "w", encoding="ascii", newline="") as f:
+        with open(os.path.join(d, FILE), "w", encoding="ascii", newline="") as f:
             f.write(src)
-        print("wrote", os.path.join(d, "ZBGuide.txt"), len(src), "bytes")
+        print("wrote", os.path.join(d, FILE), len(src), "bytes")
 
 
 if __name__ == "__main__":

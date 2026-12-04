@@ -32,7 +32,7 @@ ZBrush 自带的按钮提示通常只有一句话，比如「移动经过编辑�
 
 1. 到 [Releases](../../releases) 下载最新的 `ZBGuide-*.zip` 并解压（或者克隆本仓库，安装时会自动编译提示窗程序）。
 2. **关闭 ZBrush**，双击 `install.bat`。它会把程序和知识库装到 `C:\ZBGuide`，并把插件放进自动找到的每个 ZBrush 的 `ZStartup\ZPlugs64`（ZBrush 2026 是 `ZData\ZPlugs64`）。找不到时，把 ZBrush 安装目录拖到 `install.bat` 上再运行。
-3. 每个 ZBrush 版本只需做一次：打开 ZBrush → **Z脚本 › 打开（Load）** → 选择 `ZStartup\ZPlugs64\ZBGuide.txt`（ZBrush 2026 是 `ZData\ZPlugs64\ZBGuide.txt`）。之后每次启动 ZBrush 都会自动加载。
+3. 每个 ZBrush 版本只需做一次：打开 ZBrush → **Z脚本 › 打开（Load）** → 选择 `ZStartup\ZPlugs64\zz_ZBGuide.txt`（ZBrush 2026 是 `ZData\ZPlugs64\zz_ZBGuide.txt`）。之后每次启动 ZBrush 都会自动加载。从旧版升级的不用再做这一步，下次启动 ZBrush 会自动更新。
 
 卸载：双击 `uninstall.bat`，再按需删除 `C:\ZBGuide`。
 
@@ -62,7 +62,7 @@ ZBrush 自带的按钮提示通常只有一句话，比如「移动经过编辑�
 | 路径 | 内容 |
 |---|---|
 | `zscript/generate_plugin.py` | 生成 ZScript 插件（纯 ASCII，中文在运行时用 StrFromAsc 拼出） |
-| `build/2025`、`build/2022` | 生成好的插件 `ZBGuide.txt` |
+| `build/2025`、`build/2022` | 生成好的插件 `zz_ZBGuide.txt` |
 | `helper/ZBGuide.cs` | 提示窗程序（C#，`build_helper.bat` 用系统自带 csc 编译） |
 | `helper/default_hotkeys.txt` | ZBrush 默认快捷键表，用于冲突检查 |
 | `kb/` | 中文知识库 |
