@@ -76,4 +76,4 @@ ZBrush 自带的按钮提示通常只有一句话，比如「移动经过编辑�
 
 ## 许可
 
-[MIT](LICENSE)。ZBrush 是 Maxon 的商标，本项目与 Maxon 无关。
+[AGPL-3.0](LICENSE)。ZBrush 是 Maxon 的商标，本项目与 Maxon 无关。
