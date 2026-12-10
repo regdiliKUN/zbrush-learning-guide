@@ -1,3 +1,5 @@
+**简体中文** | [English](README.en.md) | [日本語](README.ja.md)
+
 # ZBrush 学习指南（ZBGuide）
 
 > 鼠标停在 ZBrush 任意按钮上，按 **Shift+Q**，弹出一段看得懂的中文说明。
